@@ -14,7 +14,7 @@ export function CartContent() {
   if (items.length === 0) {
     return (
       <div className="cart-empty">
-        <span className="cart-empty-icon">♧</span>
+        <span className="cart-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
         <h2>Your cart is waiting.</h2>
         <p>Explore the marketplace and add something you love.</p>
         <Link className="primary-button" href="/#shop">Explore products</Link>
@@ -29,8 +29,8 @@ export function CartContent() {
           const product = item.product;
           return (
             <article className="cart-item" key={product.id}>
-              <div className={`cart-item-art ${product.tone}`} aria-hidden="true">
-                {product.icon}
+              <div className={`cart-item-art ${product.tone}`} aria-hidden="true" style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
+                {!product.imageUrl && product.icon}
               </div>
               <div className="cart-item-details">
                 <span className="product-category">{product.category}</span>
