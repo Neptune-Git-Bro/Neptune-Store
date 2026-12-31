@@ -346,3 +346,32 @@ html[data-theme="dark"] .theme-control{background:transparent;border-color:var(-
   .theme-control>span:first-child{font-size:13px}
   .theme-control select{max-width:62px;font-size:9px}
 }
+
+
+/* Admin seller review workspace */
+.admin-page-intro{max-width:1120px;margin:0 auto;padding:62px 7% 25px}
+.admin-page-intro h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:400;letter-spacing:-2px;margin:13px 0 8px}
+.admin-page-intro p{font-size:12px;color:var(--muted);line-height:1.7}
+.admin-header-actions{display:flex;align-items:center;gap:22px}
+.admin-header-actions>span{font-size:9px;letter-spacing:.13em;color:var(--muted);font-weight:800}
+.admin-review-section{max-width:980px;margin:15px auto 80px;padding:28px 7%;border:1px solid var(--line);background:#fffefa}
+.admin-review-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+.admin-review-heading h2{font-family:Georgia,serif;font-weight:400;font-size:29px;margin:9px 0}
+.admin-refresh-button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 14px;font-size:10px}
+.admin-refresh-button:disabled{opacity:.5}
+.admin-application-list{display:flex;flex-direction:column}
+.admin-application{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 0;border-top:1px solid var(--line)}
+.admin-application-details{display:flex;flex-direction:column;gap:6px;min-width:0}
+.admin-application-details strong{font-size:13px}
+.admin-application-details span{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.admin-application-details small{font-size:9px;color:var(--muted)}
+.admin-application-actions{display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.admin-application-actions button{border:0;padding:10px 14px;font-size:10px;font-weight:700}
+.admin-application-actions button:disabled{opacity:.5;cursor:wait}
+.admin-approve-button{background:var(--green);color:white}
+.admin-reject-button{background:#f6eae7;color:#914b42}
+.admin-empty{display:flex;flex-direction:column;gap:8px;padding:34px 12px;text-align:center;color:var(--muted);font-size:11px}
+.admin-empty strong{color:var(--ink);font-size:13px}
+html[data-theme="dark"] .admin-review-section{background:#1b221c;border-color:var(--line)}
+html[data-theme="dark"] .admin-reject-button{background:#402a27;color:#f1b4a9}
+@media(max-width:600px){.admin-page-intro{padding:38px 6% 18px}.admin-review-section{margin:12px 5% 55px;padding:20px 16px}.admin-application{align-items:flex-start;flex-direction:column}.admin-application-actions{width:100%}.admin-application-actions button{flex:1}.admin-header-actions{gap:10px}.admin-header-actions>span{display:none}}
