@@ -317,3 +317,32 @@ html[data-theme="dark"] .form-success{background:#263b29;color:#c8e6c1}
 html[data-theme="dark"] .footer{border-color:var(--line)}
 html[data-theme="dark"] .avatar-stack i{border-color:var(--paper)}
 html[data-theme="dark"] .theme-control select{color:var(--ink)}
+
+
+/* Theme selector lives in the main navigation, not over page content */
+.theme-control{
+  position:static;
+  z-index:auto;
+  flex:0 0 auto;
+  gap:5px;
+  padding:7px 9px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:transparent;
+  box-shadow:none;
+  font-size:10px;
+}
+.theme-control>span:first-child{font-size:14px}
+.theme-control-label{display:none}
+.theme-control select{max-width:78px;font-size:10px}
+html[data-theme="dark"] .theme-control{background:transparent;border-color:var(--line)}
+@media(max-width:800px){
+  .theme-control{padding:6px 7px}
+  .theme-control select{max-width:70px}
+}
+@media(max-width:560px){
+  .header-actions{gap:6px}
+  .theme-control{gap:3px;padding:5px 6px}
+  .theme-control>span:first-child{font-size:13px}
+  .theme-control select{max-width:62px;font-size:9px}
+}
