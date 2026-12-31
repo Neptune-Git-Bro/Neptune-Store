@@ -10,6 +10,7 @@ type ProductRow = {
   stock_quantity: number;
   description: string;
   seller_name: string;
+  seller_slug: string;
   image_url: string | null;
 };
 
@@ -41,6 +42,7 @@ function toProduct(row: ProductRow): Product {
     tone: style.tone,
     description: row.description,
     sellerName: row.seller_name,
+    sellerSlug: row.seller_slug,
     stockQuantity: row.stock_quantity,
     ...(row.image_url ? { imageUrl: row.image_url } : {})
   };
@@ -48,7 +50,7 @@ function toProduct(row: ProductRow): Product {
 
 const PRODUCT_SELECT = `
   SELECT p.id, p.name, p.category, p.price_kobo, p.compare_at_price_kobo,
-         p.stock_quantity, p.description, p.image_url, s.display_name AS seller_name
+         p.stock_quantity, p.description, p.image_url, s.display_name AS seller_name, s.slug AS seller_slug
   FROM products p
   INNER JOIN sellers s ON s.id = p.seller_id
   WHERE p.status = 'active' AND s.status = 'active'
