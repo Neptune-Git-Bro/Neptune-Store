@@ -375,3 +375,36 @@ html[data-theme="dark"] .theme-control{background:transparent;border-color:var(-
 html[data-theme="dark"] .admin-review-section{background:#1b221c;border-color:var(--line)}
 html[data-theme="dark"] .admin-reject-button{background:#402a27;color:#f1b4a9}
 @media(max-width:600px){.admin-page-intro{padding:38px 6% 18px}.admin-review-section{margin:12px 5% 55px;padding:20px 16px}.admin-application{align-items:flex-start;flex-direction:column}.admin-application-actions{width:100%}.admin-application-actions button{flex:1}.admin-header-actions{gap:10px}.admin-header-actions>span{display:none}}
+
+
+/* Admin management dashboard */
+.admin-dashboard-content{max-width:1120px;margin:0 auto;padding:8px 7% 80px}
+.admin-dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px}
+.admin-dashboard-toolbar p{font-size:11px;color:var(--muted);margin:7px 0 0}
+.admin-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.admin-stat-card{display:flex;flex-direction:column;gap:10px;padding:21px;border:1px solid var(--line);background:#fffefa;min-width:0}
+.admin-stat-card>span{font-size:10px;color:var(--muted);font-weight:700}
+.admin-stat-card>strong{font-family:Georgia,serif;font-size:clamp(25px,3vw,36px);font-weight:400;overflow-wrap:anywhere}
+.admin-stat-card>small{font-size:9px;color:var(--muted)}
+.admin-management-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 28px}
+.admin-management-links a{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);background:#f5f6f0;transition:border-color .2s}
+.admin-management-links a:hover{border-color:var(--green)}
+.admin-management-links strong{font-size:11px}
+.admin-management-links span{font-size:9px;color:var(--muted);line-height:1.6}
+.admin-data-columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.admin-data-panel{min-width:0;border:1px solid var(--line);background:#fffefa;padding:20px}
+.admin-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}
+.admin-panel-heading h2{font-family:Georgia,serif;font-weight:400;font-size:23px;margin:0}
+.admin-panel-heading a{font-size:9px;color:var(--green);font-weight:700}
+.admin-data-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.admin-data-row:last-child{border-bottom:0}
+.admin-data-row>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.admin-data-row>div:last-child{text-align:right;flex:0 0 auto}
+.admin-data-row strong{font-size:10px;overflow-wrap:anywhere}
+.admin-data-row span{font-size:9px;color:var(--muted)}
+.admin-data-row .admin-status{text-transform:capitalize;color:var(--green)}
+.admin-data-empty{padding:22px 0;font-size:10px;color:var(--muted);text-align:center}
+html[data-theme="dark"] .admin-stat-card,html[data-theme="dark"] .admin-data-panel{background:#1b221c;border-color:var(--line)}
+html[data-theme="dark"] .admin-management-links a{background:#202820;border-color:var(--line)}
+@media(max-width:700px){.admin-dashboard-content{padding:8px 5% 55px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-management-links{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-data-columns{grid-template-columns:1fr}}
+@media(max-width:440px){.admin-dashboard-toolbar{align-items:flex-start}.admin-stat-card{padding:15px}.admin-management-links{grid-template-columns:1fr}.admin-header-actions{gap:9px}.admin-header-actions a{font-size:10px}}
