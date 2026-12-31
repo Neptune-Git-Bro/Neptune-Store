@@ -256,3 +256,64 @@ button{font:inherit;cursor:pointer}
 .account-form .password-visibility{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:#687267;border-radius:4px}
 .account-form .password-visibility:hover{background:#f0f2eb;color:var(--green)}
 .account-form .password-visibility:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+
+
+/* Brand visibility: keep the uploaded Neptune Store logo prominent */
+.site-header .brand{gap:13px;font-size:22px}
+.site-header .brand-mark{width:56px;height:56px;flex-basis:56px}
+.footer-brand .brand-mark{width:42px;height:42px;flex-basis:42px}
+@media(max-width:560px){
+  .site-header .brand{font-size:18px;gap:9px}
+  .site-header .brand-mark{width:48px;height:48px;flex-basis:48px}
+  .footer-brand .brand-mark{width:38px;height:38px;flex-basis:38px}
+}
+
+/* Persistent theme selector */
+.theme-control{
+  position:fixed;z-index:100;right:18px;bottom:18px;display:flex;align-items:center;gap:8px;
+  padding:9px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);
+  color:var(--ink);box-shadow:0 5px 22px #00000018;font-size:11px
+}
+.theme-control>span:first-child{font-size:16px;color:var(--green)}
+.theme-control-label{font-weight:700}
+.theme-control select{border:0;background:transparent;color:inherit;font:inherit;font-weight:600;outline-offset:3px}
+@media(max-width:560px){.theme-control{right:10px;bottom:10px;padding:8px 10px}.theme-control-label{display:none}}
+
+/* Dark theme */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#edf0e9;--muted:#a5aea0;--paper:#151a16;--green:#9abf8e;--lime:#d9edaa;--line:#303a31
+}
+html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="dark"] .announcement{background:#0e130f;color:#e5eee2}
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .theme-control{background:#1a211b;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .hero-art .art-orbit{border-color:#394438}
+html[data-theme="dark"] .category-chip{border-color:#394438;color:#c2cbbb}
+html[data-theme="dark"] .category-chip.selected{background:var(--green);border-color:var(--green);color:#142016}
+html[data-theme="dark"] .product-art{filter:brightness(.82)}
+html[data-theme="dark"] .product-badge,
+html[data-theme="dark"] .favourite{background:#202820e8;color:#f0f2eb}
+html[data-theme="dark"] .seller-banner{background:#203528}
+html[data-theme="dark"] .portal-card,
+html[data-theme="dark"] .seller-manager,
+html[data-theme="dark"] .seller-pending-panel{background:#1b221c;border-color:var(--line)}
+html[data-theme="dark"] .seller-page-hero{background:#202a21}
+html[data-theme="dark"] .portal-notice,
+html[data-theme="dark"] .dashboard-preview>div{background:#263228}
+html[data-theme="dark"] .account-form input,
+html[data-theme="dark"] .account-form select,
+html[data-theme="dark"] .seller-product-form input,
+html[data-theme="dark"] .seller-product-form select,
+html[data-theme="dark"] .seller-product-form textarea{background:#151b16;color:var(--ink);border-color:#3a453b}
+html[data-theme="dark"] .seller-product-form{background:#202820;border-color:var(--line)}
+html[data-theme="dark"] .cart-summary,
+html[data-theme="dark"] .seller-panel{background:#1b221c;border-color:var(--line)}
+html[data-theme="dark"] .cart-item{border-color:var(--line)}
+html[data-theme="dark"] .cart-empty{border-color:var(--line)}
+html[data-theme="dark"] .cart-count{background:#344635;color:#edf0e9}
+html[data-theme="dark"] .form-error{background:#3a2220;color:#ffb7ae}
+html[data-theme="dark"] .form-success{background:#263b29;color:#c8e6c1}
+html[data-theme="dark"] .footer{border-color:var(--line)}
+html[data-theme="dark"] .avatar-stack i{border-color:var(--paper)}
+html[data-theme="dark"] .theme-control select{color:var(--ink)}
