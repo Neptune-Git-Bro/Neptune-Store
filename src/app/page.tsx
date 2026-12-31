@@ -1,4 +1,5 @@
 import { ProductExplorer } from "@/components/product-explorer";
+import { CartLink } from "@/components/cart-link";
 
 export default function HomePage() {
   return (
@@ -15,8 +16,7 @@ export default function HomePage() {
           <a href="#sell">Sell on MarketHub</a>
         </nav>
         <div className="header-actions">
-          <button className="icon-button" aria-label="Search">⌕</button>
-          <button className="icon-button" aria-label="Shopping bag">♧</button>
+          <CartLink />
           <a className="sign-in" href="#signin">Sign in</a>
           <a className="header-cta" href="#signup">Get started <span>↗</span></a>
         </div>
