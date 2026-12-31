@@ -20,9 +20,10 @@ export async function PATCH(request:Request,context:Context) {
     if(!itemId || itemId.length>128) return NextResponse.json({error:"Invalid order item."},{status:400});
     const body:unknown=await request.json();
     const action=body&&typeof body==="object"&&"status" in body&&typeof body.status==="string"?body.status:"";
-    const item=await db.prepare("SELECT id,order_id,fulfillment_status FROM order_items WHERE id=? AND seller_id=? LIMIT 1")
-      .bind(itemId,seller.id).first<{id:string;order_id:string;fulfillment_status:string}>();
+    const item=await db.prepare("SELECT oi.id,oi.order_id,oi.fulfillment_status,o.status AS order_status FROM order_items oi JOIN orders o ON o.id=oi.order_id WHERE oi.id=? AND oi.seller_id=? LIMIT 1")
+      .bind(itemId,seller.id).first<{id:string;order_id:string;fulfillment_status:string;order_status:string}>();
     if(!item) return NextResponse.json({error:"Order item not found."},{status:404});
+    if(!["paid","processing","shipped","delivered"].includes(item.order_status)) return NextResponse.json({error:"This order is no longer available for fulfillment."},{status:409});
     const allowed:Record<string,string>={pending:"processing",processing:"shipped",shipped:"delivered"};
     if(allowed[item.fulfillment_status]!==action) {
       return NextResponse.json({error:"This fulfillment status change is not allowed."},{status:409});
