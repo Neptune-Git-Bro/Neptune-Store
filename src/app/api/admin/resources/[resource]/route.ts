@@ -18,8 +18,9 @@ export async function GET(_request: Request, context: Context) {
 
     if (resource === "customers") {
       const { results } = await db.prepare(`
-        SELECT id,full_name,email,phone,created_at
-        FROM customers ORDER BY created_at DESC LIMIT 200
+        SELECT c.id,c.full_name,c.email,c.phone,c.created_at,a.status AS account_status
+        FROM customers c LEFT JOIN auth_accounts a ON a.customer_id=c.id
+        ORDER BY c.created_at DESC LIMIT 200
       `).all<Record<string, unknown>>();
       return NextResponse.json({ resource, rows: results });
     }
