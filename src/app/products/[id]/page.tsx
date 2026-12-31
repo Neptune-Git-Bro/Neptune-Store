@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { SaveProductButton } from "@/components/saved-products";
 import { CartLink } from "@/components/cart-link";
 import { formatPrice } from "@/lib/format-price";
 import { getProductFromDatabase } from "@/lib/product-records";
@@ -53,7 +54,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
               {product.stockQuantity > 0 ? `${product.stockQuantity} available` : "Currently out of stock"}
             </span>
           </div>
-          <AddToCartButton productId={product.id} disabled={product.stockQuantity < 1} />
+          <div className="product-detail-actions"><AddToCartButton productId={product.id} disabled={product.stockQuantity < 1} /><SaveProductButton productId={product.id} /></div>
           <p className="demo-notice">Your cart is saved securely in the Neptune Store database and linked to this browser.</p>
           <Link className="text-link detail-continue-link" href="/#shop">Continue shopping</Link>
         </div>
