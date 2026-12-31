@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentAccount } from "@/lib/auth";
+import { getDatabase } from "@/lib/d1";
 import { SellerProductManager } from "@/components/seller-product-manager";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,10 @@ export default async function SellerDashboardPage() {
   if (!account) redirect("/account/sign-in");
   if (account.account_type !== "seller") redirect("/account");
 
-  const isApproved = account.status === "active";
+  const seller = account.seller_id
+    ? await getDatabase().prepare("SELECT status FROM sellers WHERE id=? LIMIT 1").bind(account.seller_id).first<{ status: string }>()
+    : null;
+  const isApproved = account.status === "active" && seller?.status === "active";
 
   return (
     <main className="portal-page">
