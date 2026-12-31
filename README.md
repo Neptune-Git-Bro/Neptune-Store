@@ -1,17 +1,28 @@
-# MarketHub
+# Neptune Store
 
-MarketHub is a multi-vendor ecommerce marketplace built with TypeScript, Next.js App Router, React and Cloudflare D1.
+Neptune Store is a multi-vendor ecommerce marketplace built with TypeScript, Next.js App Router, React and Cloudflare D1.
 
 ## Current implementation
 
 - Responsive marketplace storefront and product detail pages.
 - Product catalogue and seller information read from Cloudflare D1.
 - Guest cart stored in D1, associated with a random, HTTP-only browser cookie.
-- Server-side quantity and stock checks when adding or changing cart items.
-- NGN prices stored as integer kobo.
+- Customer and seller authentication with server-side password hashing and sessions.
+- Seller onboarding with administrator approval before product publishing.
+- Admin overview, seller review, customer management, product moderation and order monitoring.
+- Customer checkout with server-calculated prices and delivery address snapshots.
+- Paystack NGN payment initialization and server-side transaction verification.
+- Order confirmation and idempotent inventory deduction after verified payment.
+- Seller-specific order fulfillment and customer order history.
 - Daily D1 snapshots sent to a private backup schema in the Neptune Reads Supabase project.
 
-Authentication, seller onboarding, checkout, delivery calculations, payment verification, order management and administration are still being built. Checkout is intentionally disabled until those server-side workflows are ready.
+## Payment configuration
+
+The hosted Paystack checkout uses the server-only `PAYSTACK_SECRET_KEY` environment variable.
+
+For local development, add a Paystack test secret key to your local `.env` file. For the live Cloudflare Worker, add it as a Worker secret named `PAYSTACK_SECRET_KEY` in the Worker settings. Never add a real key to GitHub, `.env.example`, client-side code or screenshots.
+
+Checkout will return a configuration error until the secret is set. Use a Paystack test key first and complete a test transaction before switching to a live key.
 
 ## Technology
 
@@ -20,8 +31,9 @@ Authentication, seller onboarding, checkout, delivery calculations, payment veri
 - Tailwind CSS
 - Cloudflare Workers and D1 as the application runtime and primary database
 - Supabase Postgres as a separate backup destination only
+- Paystack hosted checkout for NGN payments
 
-There is no Supabase client dependency in the storefront. Supabase is not used for live product or cart requests.
+There is no Supabase client dependency in the storefront. Supabase is not used for live product, cart, checkout or order requests.
 
 ## Run locally
 
