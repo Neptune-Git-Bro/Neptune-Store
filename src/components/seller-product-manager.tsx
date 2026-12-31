@@ -48,7 +48,10 @@ export function SellerProductManager() {
     }
   }, []);
 
-  useEffect(() => { void loadProducts(); }, [loadProducts]);
+  useEffect(() => {
+    const timeout = window.setTimeout(() => { void loadProducts(); }, 0);
+    return () => window.clearTimeout(timeout);
+  }, [loadProducts]);
 
   function resetForm() {
     setForm(emptyForm);
