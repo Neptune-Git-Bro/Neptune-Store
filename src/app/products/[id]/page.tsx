@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import { CartLink } from "@/components/cart-link";
 import { formatPrice } from "@/lib/format-price";
-import { products } from "@/lib/products";
+import { getProductFromDatabase } from "@/lib/product-records";
+
+export const dynamic = "force-dynamic";
 
 type ProductPageProps = {
   params: Promise<{ id: string }>;
@@ -11,17 +13,10 @@ type ProductPageProps = {
 
 export default async function ProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const productId = Number(id);
+  if (!/^[1-9]\d*$/.test(id)) notFound();
 
-  if (!Number.isSafeInteger(productId) || productId < 1) {
-    notFound();
-  }
-
-  const product = products.find((item) => item.id === productId);
-
-  if (!product) {
-    notFound();
-  }
+  const product = await getProductFromDatabase(id);
+  if (!product) notFound();
 
   return (
     <main>
@@ -42,13 +37,10 @@ export default async function ProductPage({ params }: ProductPageProps) {
           {product.badge && <span className="product-badge">{product.badge}</span>}
           <span aria-hidden="true">{product.icon}</span>
         </div>
-
         <div className="product-detail-copy">
           <div className="eyebrow">{product.category.toUpperCase()}</div>
           <h1>{product.name}</h1>
-          <div className="detail-rating">
-            <span>★</span> {product.rating} ({product.reviews} reviews)
-          </div>
+          <div className="detail-rating"><span>★</span> {product.rating} ({product.reviews} reviews)</div>
           <div className="detail-price">
             <strong>{formatPrice(product.priceKobo)}</strong>
             {product.oldPriceKobo !== undefined && <del>{formatPrice(product.oldPriceKobo)}</del>}
@@ -58,15 +50,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
             <span className="seller-label">SOLD BY</span>
             <strong>{product.sellerName}</strong>
             <span className="stock-status">
-              {product.stockQuantity > 0
-                ? `${product.stockQuantity} available in this demo catalogue`
-                : "Currently out of stock"}
+              {product.stockQuantity > 0 ? `${product.stockQuantity} available` : "Currently out of stock"}
             </span>
           </div>
           <AddToCartButton productId={product.id} disabled={product.stockQuantity < 1} />
-          <p className="demo-notice">
-            Cart items are currently saved on this device. Checkout and live stock validation will be connected to the server database next.
-          </p>
+          <p className="demo-notice">Your cart is saved securely in the MarketHub database and linked to this browser.</p>
           <Link className="text-link detail-continue-link" href="/#shop">Continue shopping →</Link>
         </div>
       </section>
