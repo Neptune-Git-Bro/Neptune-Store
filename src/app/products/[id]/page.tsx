@@ -33,9 +33,9 @@ export default async function ProductPage({ params }: ProductPageProps) {
       </header>
 
       <section className="product-detail">
-        <div className={`product-detail-art ${product.tone}`}>
+        <div className={`product-detail-art ${product.tone}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
           {product.badge && <span className="product-badge">{product.badge}</span>}
-          <span aria-hidden="true">{product.icon}</span>
+          {!product.imageUrl && <span aria-hidden="true">{product.icon}</span>}
         </div>
         <div className="product-detail-copy">
           <div className="eyebrow">{product.category.toUpperCase()}</div>
