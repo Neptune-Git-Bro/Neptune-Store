@@ -49,7 +49,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <p className="detail-description">{product.description}</p>
           <div className="seller-panel">
             <span className="seller-label">SOLD BY</span>
-            <strong>{product.sellerName}</strong>
+            <strong><Link href={`/store/${encodeURIComponent(product.sellerSlug)}`}>{product.sellerName}</Link></strong>
             <span className="stock-status">
               {product.stockQuantity > 0 ? `${product.stockQuantity} available` : "Currently out of stock"}
             </span>
