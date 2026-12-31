@@ -177,3 +177,12 @@ button{font:inherit;cursor:pointer}
 .dashboard-preview span{font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:700}
 .dashboard-preview strong{font-size:11px}
 @media(max-width:600px){.portal-card{width:90%;margin:35px auto 55px;padding:27px 22px}.portal-choice-grid,.seller-steps{grid-template-columns:1fr}.seller-page-hero{padding:60px 7% 45px}.seller-steps{padding:38px 7%;gap:22px}.dashboard-preview{grid-template-columns:1fr}.portal-actions{align-items:flex-start;flex-direction:column;gap:15px}}
+
+.account-form{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.account-form label{font-size:11px;font-weight:700;color:var(--ink);margin-top:8px}
+.account-form input,.account-form select{width:100%;min-height:46px;border:1px solid var(--line);background:#fffefa;padding:0 13px;color:var(--ink);font:inherit;font-size:13px;outline:none}
+.account-form input:focus,.account-form select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(60,100,75,.1)}
+.account-form .primary-button{margin-top:14px;cursor:pointer;border:0}
+.account-form .primary-button:disabled{opacity:.6;cursor:wait}
+.form-hint{font-size:10px;color:var(--muted);margin:0}
+.form-error{font-size:11px;color:#a12e2e;background:#fff0ee;padding:11px 13px;margin:6px 0}
