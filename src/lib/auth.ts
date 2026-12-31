@@ -103,3 +103,12 @@ export function publicAccount(account: AuthAccountRow) {
     status: account.status
   };
 }
+
+
+export function isAdminAccount(account: Pick<AuthAccountRow, "email">): boolean {
+  const allowed = (process.env.ADMIN_EMAILS ?? "")
+    .split(",")
+    .map((email) => email.trim().toLowerCase())
+    .filter(Boolean);
+  return allowed.includes(account.email.toLowerCase());
+}
