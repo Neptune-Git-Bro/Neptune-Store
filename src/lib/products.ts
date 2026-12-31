@@ -11,7 +11,10 @@ export const products: Product[] = [
     reviews: 124,
     badge: "Bestseller",
     icon: "🎧",
-    tone: "lavender"
+    tone: "lavender",
+    description: "Enjoy your playlists, podcasts and calls with comfortable wireless headphones designed for everyday listening.",
+    sellerName: "Northstar Audio",
+    stockQuantity: 18
   },
   {
     id: 2,
@@ -22,7 +25,10 @@ export const products: Product[] = [
     reviews: 86,
     badge: "Popular",
     icon: "👟",
-    tone: "sand"
+    tone: "sand",
+    description: "A versatile everyday sneaker with a clean profile that pairs easily with casual outfits.",
+    sellerName: "The Good Wardrobe",
+    stockQuantity: 12
   },
   {
     id: 3,
@@ -33,7 +39,10 @@ export const products: Product[] = [
     rating: 4.9,
     reviews: 52,
     icon: "💡",
-    tone: "mint"
+    tone: "mint",
+    description: "Bring a warm, calm glow to your desk or bedside with this simple ceramic-inspired lamp.",
+    sellerName: "Form & Function",
+    stockQuantity: 7
   },
   {
     id: 4,
@@ -43,7 +52,10 @@ export const products: Product[] = [
     rating: 4.6,
     reviews: 203,
     icon: "⌚",
-    tone: "blue"
+    tone: "blue",
+    description: "Keep useful everyday information close with a smart watch made for work, movement and downtime.",
+    sellerName: "Northstar Audio",
+    stockQuantity: 25
   }
 ];
 
