@@ -408,3 +408,16 @@ html[data-theme="dark"] .admin-stat-card,html[data-theme="dark"] .admin-data-pan
 html[data-theme="dark"] .admin-management-links a{background:#202820;border-color:var(--line)}
 @media(max-width:700px){.admin-dashboard-content{padding:8px 5% 55px}.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-management-links{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-data-columns{grid-template-columns:1fr}}
 @media(max-width:440px){.admin-dashboard-toolbar{align-items:flex-start}.admin-stat-card{padding:15px}.admin-management-links{grid-template-columns:1fr}.admin-header-actions{gap:9px}.admin-header-actions a{font-size:10px}}
+
+
+.admin-resource-content{max-width:1120px;margin:0 auto;padding:0 7% 80px}
+.admin-resource-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:15px;font-size:10px;color:var(--muted)}
+.admin-table-scroll{overflow-x:auto;border:1px solid var(--line);background:#fffefa}
+.admin-record-table{width:100%;border-collapse:collapse;min-width:650px;text-align:left}
+.admin-record-table th{padding:14px 15px;background:#f3f4ee;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.admin-record-table td{padding:15px;border-top:1px solid var(--line);font-size:10px;max-width:260px;overflow-wrap:anywhere}
+.admin-record-table tbody tr:hover{background:#f8f9f4}
+html[data-theme="dark"] .admin-table-scroll{background:#1b221c}
+html[data-theme="dark"] .admin-record-table th{background:#202820}
+html[data-theme="dark"] .admin-record-table tbody tr:hover{background:#202820}
+@media(max-width:700px){.admin-resource-content{padding:0 5% 55px}}
