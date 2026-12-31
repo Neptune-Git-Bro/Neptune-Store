@@ -9,7 +9,6 @@ import {
   useState,
   type ReactNode
 } from "react";
-import { products } from "@/lib/products";
 import type { CartItem } from "@/types/cart";
 
 type CartContextValue = {
@@ -17,26 +16,21 @@ type CartContextValue = {
   totalItems: number;
   subtotalKobo: number;
   hydrated: boolean;
-  addItem: (productId: number, quantity?: number) => boolean;
-  updateQuantity: (productId: number, quantity: number) => void;
-  removeItem: (productId: number) => void;
+  addItem: (productId: number, quantity?: number) => Promise<boolean>;
+  updateQuantity: (productId: number, quantity: number) => Promise<void>;
+  removeItem: (productId: number) => Promise<void>;
   clearCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
-const STORAGE_KEY = "markethub-cart-v1";
 
-function isValidCart(value: unknown): value is CartItem[] {
-  if (!Array.isArray(value)) return false;
+type CartResponse = { items: CartItem[] };
 
-  return value.every((item) =>
-    typeof item === "object" &&
-    item !== null &&
-    Number.isSafeInteger(item.productId) &&
-    Number.isSafeInteger(item.quantity) &&
-    item.quantity >= 1 &&
-    item.quantity <= 99
-  );
+async function readCart(): Promise<CartItem[]> {
+  const response = await fetch("/api/cart", { cache: "no-store" });
+  if (!response.ok) throw new Error("Unable to load cart");
+  const data = (await response.json()) as CartResponse;
+  return data.items;
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -44,84 +38,71 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
+    let active = true;
+    void readCart()
+      .then((cartItems) => {
+        if (active) setItems(cartItems);
+      })
+      .catch(() => {
+        if (active) setItems([]);
+      })
+      .finally(() => {
+        if (active) setHydrated(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const addItem = useCallback(async (productId: number, quantity = 1) => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed: unknown = JSON.parse(saved);
-        if (isValidCart(parsed)) {
-          const availableItems = parsed.filter((item) =>
-            products.some((product) => product.id === item.productId)
-          );
-          setItems(availableItems);
-        }
+      const response = await fetch("/api/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productId, quantity })
+      });
+      if (!response.ok) return false;
+      const data = (await response.json()) as CartResponse;
+      setItems(data.items);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const updateQuantity = useCallback(async (productId: number, quantity: number) => {
+    try {
+      if (quantity <= 0) {
+        await removeItemRequest(productId, setItems);
+        return;
+      }
+      const response = await fetch(`/api/cart/${productId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quantity })
+      });
+      if (response.ok) {
+        const data = (await response.json()) as CartResponse;
+        setItems(data.items);
       }
     } catch {
-      window.localStorage.removeItem(STORAGE_KEY);
-    } finally {
-      setHydrated(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated) return;
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [hydrated, items]);
-
-  const addItem = useCallback((productId: number, quantity = 1) => {
-    const product = products.find((item) => item.id === productId);
-    if (!product || product.stockQuantity < 1 || quantity < 1) return false;
-
-    setItems((current) => {
-      const existing = current.find((item) => item.productId === productId);
-      const nextQuantity = Math.min(
-        product.stockQuantity,
-        (existing?.quantity ?? 0) + quantity
-      );
-
-      if (existing) {
-        return current.map((item) =>
-          item.productId === productId
-            ? { ...item, quantity: nextQuantity }
-            : item
-        );
-      }
-
-      return [...current, { productId, quantity: Math.min(quantity, product.stockQuantity) }];
-    });
-
-    return true;
-  }, []);
-
-  const updateQuantity = useCallback((productId: number, quantity: number) => {
-    const product = products.find((item) => item.id === productId);
-    if (!product) return;
-
-    if (quantity <= 0) {
-      setItems((current) => current.filter((item) => item.productId !== productId));
       return;
     }
-
-    setItems((current) =>
-      current.map((item) =>
-        item.productId === productId
-          ? { ...item, quantity: Math.min(quantity, product.stockQuantity, 99) }
-          : item
-      )
-    );
   }, []);
 
-  const removeItem = useCallback((productId: number) => {
-    setItems((current) => current.filter((item) => item.productId !== productId));
+  const removeItem = useCallback(async (productId: number) => {
+    await removeItemRequest(productId, setItems);
   }, []);
 
   const clearCart = useCallback(() => setItems([]), []);
 
   const value = useMemo(() => {
     const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
-    const subtotalKobo = items.reduce((sum, item) => {
-      const product = products.find((entry) => entry.id === item.productId);
-      return sum + (product ? product.priceKobo * item.quantity : 0);
-    }, 0);
+    const subtotalKobo = items.reduce(
+      (sum, item) => sum + item.product.priceKobo * item.quantity,
+      0
+    );
 
     return {
       items,
@@ -136,6 +117,25 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [items, hydrated, addItem, updateQuantity, removeItem, clearCart]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+async function removeItemRequest(
+  productId: number,
+  setItems: (items: CartItem[]) => void
+) {
+  try {
+    const response = await fetch("/api/cart", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ productId })
+    });
+    if (response.ok) {
+      const data = (await response.json()) as CartResponse;
+      setItems(data.items);
+    }
+  } catch {
+    return;
+  }
 }
 
 export function useCart() {
