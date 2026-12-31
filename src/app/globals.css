@@ -387,7 +387,7 @@ html[data-theme="dark"] .admin-reject-button{background:#402a27;color:#f1b4a9}
 .admin-stat-card>strong{font-family:Georgia,serif;font-size:clamp(25px,3vw,36px);font-weight:400;overflow-wrap:anywhere}
 .admin-stat-card>small{font-size:9px;color:var(--muted)}
 .admin-management-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 28px}
-.admin-management-links a{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);background:#f5f6f0;transition:border-color .2s}
+.admin-management-links a,.admin-management-links>div{display:flex;flex-direction:column;gap:8px;padding:17px;border:1px solid var(--line);background:#f5f6f0;transition:border-color .2s}
 .admin-management-links a:hover{border-color:var(--green)}
 .admin-management-links strong{font-size:11px}
 .admin-management-links span{font-size:9px;color:var(--muted);line-height:1.6}
