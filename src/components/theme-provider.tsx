@@ -26,6 +26,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const saved = window.localStorage.getItem(STORAGE_KEY);
     const initial: ThemeMode = saved === "light" || saved === "dark" ? saved : "system";
+    // Restore the saved preference after hydration to avoid server/client markup mismatch.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(initial);
     applyTheme(initial);
 
