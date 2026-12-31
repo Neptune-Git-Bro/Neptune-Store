@@ -43,7 +43,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       UPDATE products SET name=?,description=?,category=?,price_kobo=?,stock_quantity=?,
         status=?,image_url=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
       WHERE id=? AND seller_id=?
-    `).bind(name,description,category,Math.round(priceNaira * 100),stockQuantity,stockQuantity === 0 ? "draft" : status,imageUrl,id,sellerId).run();
+    `).bind(name,description,category as string,Math.round(priceNaira * 100),stockQuantity,stockQuantity === 0 ? "draft" : status,imageUrl,id,sellerId).run();
     if (!result.meta?.changes) return NextResponse.json({ error: "Product not found in your store." }, { status: 404 });
     return NextResponse.json({ message: "Product updated." });
   } catch {
