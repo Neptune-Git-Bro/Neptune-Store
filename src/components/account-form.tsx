@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { Route } from "next";
 import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type FormEvent } from "react";
@@ -43,7 +44,7 @@ export function AccountForm({ mode, nextPath }: AccountFormProps) {
         return;
       }
       const destination = result.account.accountType === "seller" ? "/seller/dashboard" : (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/account");
-      router.replace(destination);
+      router.replace(destination as Route);
       router.refresh();
     } catch {
       setError("We could not reach Neptune Store. Check your connection and try again.");
