@@ -149,3 +149,31 @@ button{font:inherit;cursor:pointer}
  .main-nav a{white-space:nowrap;padding:5px 0}
  .header-cta{padding:10px 12px}
 }
+
+
+/* Neptune Store account and seller pages */
+.portal-page{min-height:100vh}
+.portal-card{width:min(760px,88%);margin:70px auto 90px;padding:48px;border:1px solid var(--line);background:#fffefa}
+.portal-card h1,.seller-page-hero h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,58px);font-weight:400;letter-spacing:-2px;line-height:1.08;margin:17px 0}
+.portal-card>p,.seller-page-hero>p{font-size:13px;line-height:1.85;color:var(--muted);max-width:540px}
+.portal-notice{display:flex;flex-direction:column;gap:8px;margin:28px 0;padding:18px 20px;background:#f1f3eb;border-left:3px solid var(--green)}
+.portal-notice strong{font-size:12px}.portal-notice span{font-size:11px;line-height:1.7;color:var(--muted)}
+.portal-switch{margin-top:25px!important;font-size:11px!important}.portal-switch a{color:var(--green);font-weight:700}
+.portal-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.portal-choice-grid article{padding:20px;border:1px solid var(--line)}
+.portal-choice-icon{font-size:24px;color:var(--green)}
+.portal-choice-grid h2,.seller-steps h2{font-size:14px;margin:12px 0 7px}
+.portal-choice-grid p,.seller-steps p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.portal-actions{display:flex;align-items:center;gap:22px}
+.seller-page-hero{padding:90px 12% 65px;background:#edf0e7}
+.seller-page-hero h1{max-width:650px}
+.seller-page-hero>p{max-width:470px;margin-bottom:26px}
+.seller-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:60px 12%}
+.seller-steps article{border-top:1px solid var(--line);padding-top:18px}
+.seller-steps article>span{font-size:10px;font-weight:800;color:var(--green);letter-spacing:.12em}
+.portal-footnote{text-align:center;font-size:10px;color:var(--muted);padding:0 20px 60px}
+.dashboard-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0}
+.dashboard-preview>div{padding:17px 13px;background:#f1f3eb;display:flex;flex-direction:column;gap:9px}
+.dashboard-preview span{font-size:8px;letter-spacing:.12em;color:var(--muted);font-weight:700}
+.dashboard-preview strong{font-size:11px}
+@media(max-width:600px){.portal-card{width:90%;margin:35px auto 55px;padding:27px 22px}.portal-choice-grid,.seller-steps{grid-template-columns:1fr}.seller-page-hero{padding:60px 7% 45px}.seller-steps{padding:38px 7%;gap:22px}.dashboard-preview{grid-template-columns:1fr}.portal-actions{align-items:flex-start;flex-direction:column;gap:15px}}
