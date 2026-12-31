@@ -17,7 +17,7 @@ export function CartContent() {
         <span className="cart-empty-icon">♧</span>
         <h2>Your cart is waiting.</h2>
         <p>Explore the marketplace and add something you love.</p>
-        <Link className="primary-button" href="/#shop">Explore products <span>→</span></Link>
+        <Link className="primary-button" href="/#shop">Explore products</Link>
       </div>
     );
   }
