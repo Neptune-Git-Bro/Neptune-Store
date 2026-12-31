@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { categories, products } from "@/lib/products";
+import { categories } from "@/lib/products";
 import { formatPrice } from "@/lib/format-price";
+import type { Product } from "@/types/product";
 
-export function ProductExplorer() {
+export function ProductExplorer({ products }: { products: Product[] }) {
   const [selectedCategory, setSelectedCategory] = useState("All products");
 
   const visibleProducts =
