@@ -4,7 +4,9 @@
   "main": ".open-next/worker.js",
   "upload_source_maps": true,
   "compatibility_date": "2026-12-31",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -16,7 +18,8 @@
     {
       "binding": "DB",
       "database_name": "markethub-db",
-      "database_id": "9c84b218-3bec-4b02-907b-2fc851925b89"
+      "database_id": "9c84b218-3bec-4b02-907b-2fc851925b89",
+      "migrations_dir": "migrations"
     }
   ]
 }
