@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { formatPrice } from "@/lib/format-price";
 
 type SellerProduct = {
@@ -34,7 +34,7 @@ export function SellerProductManager() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  async function loadProducts() {
+  const loadProducts = useCallback(async () => {
     setLoading(true);
     try {
       const response = await fetch("/api/seller/products", { cache: "no-store" });
@@ -46,9 +46,9 @@ export function SellerProductManager() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  useEffect(() => { void loadProducts(); }, []);
+  useEffect(() => { void loadProducts(); }, [loadProducts]);
 
   function resetForm() {
     setForm(emptyForm);
@@ -134,7 +134,7 @@ export function SellerProductManager() {
         <div className="seller-product-list">
           {products.map((product) => (
             <article className="seller-product-row" key={product.id}>
-              <div className="seller-product-thumb">{product.image_url ? <img src={product.image_url} alt="" /> : <span>◇</span>}</div>
+              <div className="seller-product-thumb" role={product.image_url ? "img" : undefined} aria-label={product.image_url ? product.name : undefined} style={product.image_url ? { backgroundImage: `url("${product.image_url}")` } : undefined}>{!product.image_url && <span>◇</span>}</div>
               <div className="seller-product-details"><strong>{product.name}</strong><span>{product.category} · {formatPrice(product.price_kobo)}</span><small>{product.stock_quantity} in stock · {product.status}</small></div>
               {product.status !== "archived" && <div className="seller-product-actions"><button type="button" onClick={() => startEditing(product)}>Edit</button><button type="button" className="seller-archive-button" onClick={() => void archiveProduct(product.id)}>Archive</button></div>}
             </article>
