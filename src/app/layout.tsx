@@ -20,7 +20,6 @@ export default function RootLayout({
       <body>
         <ThemeProvider>
           <CartProvider>{children}</CartProvider>
-          <ThemeToggle />
         </ThemeProvider>
       </body>
     </html>
