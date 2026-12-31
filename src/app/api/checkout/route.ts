@@ -109,8 +109,8 @@ export async function POST(request: Request) {
         .bind(orderId,orderNumber,account.customer_id,subtotalKobo,deliveryFeeKobo,totalKobo,shippingSnapshot,now,now),
       ...items.map(item=>db.prepare(`INSERT INTO order_items (id,order_id,product_id,seller_id,product_name_snapshot,unit_price_kobo,quantity,line_total_kobo)
         VALUES (?,?,?,?,?,?,?,?)`).bind(randomUUID(),orderId,item.product_id,item.seller_id,item.name,item.price_kobo,item.quantity,item.price_kobo*item.quantity)),
-      db.prepare("INSERT INTO payment_attempts (id,order_id,provider,provider_reference,amount_kobo,status) VALUES (?,?,'paystack',?,?,'pending')")
-        .bind(paymentId,orderId,reference,totalKobo),
+      db.prepare("INSERT INTO payment_attempts (id,order_id,provider,provider_reference,amount_kobo,status,cart_id) VALUES (?,?,'paystack',?,?,'pending',?)")
+        .bind(paymentId,orderId,reference,totalKobo,cartId),
       db.prepare("UPDATE carts SET status='converted',updated_at=? WHERE id=? AND status='active'").bind(now,cartId)
     ];
     await db.batch(statements);
