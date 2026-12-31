@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 async function requireAdmin() {
   const account = await getCurrentAccount();
-  if (!account || account.status !== "active" || !isAdminAccount(account)) return null;
+  if (!account || !isAdminAccount(account)) return null;
   return account;
 }
 
