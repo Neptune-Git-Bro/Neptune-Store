@@ -93,9 +93,12 @@ export async function POST(request: Request) {
       db.prepare(`UPDATE products SET stock_quantity=stock_quantity-(
         SELECT COALESCE(SUM(d.quantity),0) FROM order_stock_deductions d
         WHERE d.product_id=products.id AND d.applied_at IS NULL
+          AND d.order_item_id IN (SELECT id FROM order_items WHERE order_id=?)
       ),updated_at=? WHERE id IN (
-        SELECT product_id FROM order_stock_deductions WHERE applied_at IS NULL
-      )`).bind(now),
+        SELECT d.product_id FROM order_stock_deductions d
+        WHERE d.applied_at IS NULL
+          AND d.order_item_id IN (SELECT id FROM order_items WHERE order_id=?)
+      )`).bind(attempt.order_id,now,attempt.order_id),
       db.prepare(`UPDATE order_stock_deductions SET applied_at=?
         WHERE applied_at IS NULL AND order_item_id IN (SELECT id FROM order_items WHERE order_id=?)`)
         .bind(now,attempt.order_id)
