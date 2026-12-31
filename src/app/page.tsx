@@ -18,12 +18,12 @@ export default async function HomePage() {
         <nav className="main-nav" aria-label="Main navigation">
           <a className="active" href="#shop">Discover</a>
           <a href="#categories">Categories</a>
-          <a href="#sell">Sell on Neptune Store</a>
+          <a href="/sell">Sell on Neptune Store</a>
         </nav>
         <div className="header-actions">
           <CartLink />
-          <a className="sign-in" href="#signin">Sign in</a>
-          <a className="header-cta" href="#signup">Get started</a>
+          <a className="sign-in" href="/account/sign-in">Sign in</a>
+          <a className="header-cta" href="/account/register">Get started</a>
         </div>
       </header>
 
@@ -34,7 +34,7 @@ export default async function HomePage() {
           <p>Discover thoughtful products from independent sellers. Find your next favourite thing, all in one place.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#shop">Explore the marketplace</a>
-            <a className="text-link" href="#sell">I&apos;m a seller</a>
+            <a className="text-link" href="/sell">I&apos;m a seller</a>
           </div>
           <div className="hero-proof"><div className="avatar-stack"><i>J</i><i>A</i><i>K</i><i>+</i></div><span><strong>Local sellers,</strong> one happy marketplace.</span></div>
         </div>
@@ -61,11 +61,11 @@ export default async function HomePage() {
       </section>
 
       <section className="seller-banner" id="sell">
-        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="#signup">Start selling on Neptune Store</a></div>
+        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="/sell">Start selling on Neptune Store</a></div>
         <div className="seller-art"><span className="seller-spark">✳</span><div className="seller-circle">YOUR<br /><b>BRAND</b><br />BELONGS<br />HERE.</div><span className="seller-caption">INDEPENDENT BY NATURE.</span></div>
       </section>
 
-      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
+      <footer className="footer"><a className="brand footer-brand" href="/"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
     </main>
   );
 }
