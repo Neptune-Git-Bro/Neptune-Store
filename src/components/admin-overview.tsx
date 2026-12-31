@@ -59,7 +59,7 @@ export function AdminOverview() {
     </section>
     <div className="admin-data-columns">
       <section className="admin-data-panel">
-        <div className="admin-panel-heading"><h2>Recent orders</h2><Link href="/admin/orders">View all</Link></div>
+        <div className="admin-panel-heading"><h2>Recent orders</h2><span>Latest activity</span></div>
         {!data?.latestOrders.length ? <p className="admin-data-empty">{loading ? "Loading orders..." : "No orders have been placed yet."}</p> :
           data.latestOrders.map(order => <article className="admin-data-row" key={order.id}>
             <div><strong>{order.order_number}</strong><span>{order.customer_name || "Customer"} · {new Date(order.created_at).toLocaleDateString()}</span></div>
@@ -67,7 +67,7 @@ export function AdminOverview() {
           </article>)}
       </section>
       <section className="admin-data-panel">
-        <div className="admin-panel-heading"><h2>Recent products</h2><Link href="/admin/products">View all</Link></div>
+        <div className="admin-panel-heading"><h2>Recent products</h2><span>Latest activity</span></div>
         {!data?.latestProducts.length ? <p className="admin-data-empty">{loading ? "Loading products..." : "No products have been added yet."}</p> :
           data.latestProducts.map(product => <article className="admin-data-row" key={product.id}>
             <div><strong>{product.name}</strong><span>{product.seller_name || "Seller"} · {product.stock_quantity} in stock</span></div>
