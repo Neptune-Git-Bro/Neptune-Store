@@ -20,6 +20,7 @@ export type Product = {
   tone: ProductTone;
   description: string;
   sellerName: string;
+  sellerSlug: string;
   stockQuantity: number;
   imageUrl?: string;
 };
