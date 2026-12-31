@@ -76,7 +76,7 @@ export function ProductExplorer({ products }: { products: Product[] }) {
             <div className="product-info">
               <div className="product-category">{product.category}</div>
               <h3><Link className="product-title-link" href={`/products/${product.id}`}>{product.name}</Link></h3>
-              <div className="catalogue-seller">Sold by {product.sellerName}</div>
+              <div className="catalogue-seller">Sold by <Link href={`/store/${encodeURIComponent(product.sellerSlug)}`}>{product.sellerName}</Link></div>
               <div className="rating"><span>★</span> {product.rating} <small>({product.reviews} reviews)</small></div>
               <div className="price-row"><strong>{formatPrice(product.priceKobo)}</strong>{product.oldPriceKobo !== undefined && <del>{formatPrice(product.oldPriceKobo)}</del>}</div>
               <div className={product.stockQuantity > 0 ? "catalogue-stock" : "catalogue-stock out"}>{product.stockQuantity > 0 ? "In stock" : "Out of stock"}</div>
