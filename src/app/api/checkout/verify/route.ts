@@ -31,17 +31,21 @@ export async function POST(request: Request) {
 
     const db = getDatabase();
     const attempt = await db.prepare(`
-      SELECT pa.id AS payment_id,pa.order_id,pa.amount_kobo,pa.status AS payment_status,
+      SELECT pa.id AS payment_id,pa.order_id,pa.amount_kobo,pa.status AS payment_status,pa.cart_id,
         o.order_number,o.status AS order_status,o.customer_id
       FROM payment_attempts pa JOIN orders o ON o.id=pa.order_id
       WHERE pa.provider='paystack' AND pa.provider_reference=? AND o.customer_id=?
       LIMIT 1
     `).bind(reference,account.customer_id).first<{
-      payment_id:string;order_id:string;amount_kobo:number;payment_status:string;
+      payment_id:string;order_id:string;amount_kobo:number;payment_status:string;cart_id:string|null;
       order_number:string;order_status:string;customer_id:string
     }>();
     if (!attempt) return NextResponse.json({ error: "We could not find this payment for your account." }, { status: 404 });
     if (attempt.payment_status==="successful") {
+      if (attempt.order_status==="cancelled") return NextResponse.json({
+        success:false,paid:true,orderNumber:attempt.order_number,orderStatus:"cancelled",
+        error:"Payment was received, but the order could not be confirmed because stock changed. Please contact Neptune Store support for a refund."
+      },{status:409});
       return NextResponse.json({ success:true,orderNumber:attempt.order_number,orderStatus:attempt.order_status });
     }
     if (attempt.payment_status!=="pending") return NextResponse.json({ error: "This payment attempt is no longer pending." }, { status: 409 });
@@ -63,7 +67,9 @@ export async function POST(request: Request) {
         db.prepare("UPDATE payment_attempts SET status='failed',provider_response=?,updated_at=? WHERE id=? AND status='pending'")
           .bind(JSON.stringify({status:transaction.status,gateway_response:transaction.gateway_response}),new Date().toISOString(),attempt.payment_id),
         db.prepare("UPDATE orders SET status='cancelled',updated_at=? WHERE id=? AND status='pending'")
-          .bind(new Date().toISOString(),attempt.order_id)
+          .bind(new Date().toISOString(),attempt.order_id),
+        ...(attempt.cart_id ? [db.prepare("UPDATE carts SET status='active',updated_at=? WHERE id=? AND status='converted'")
+          .bind(new Date().toISOString(),attempt.cart_id)] : [])
       ]);
       return NextResponse.json({ error: "Payment was not successful. Your order has not been confirmed." }, { status: 402 });
     }
