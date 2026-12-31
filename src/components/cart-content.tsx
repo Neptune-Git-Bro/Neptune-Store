@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { products } from "@/lib/products";
 import { formatPrice } from "@/lib/format-price";
 import { useCart } from "@/components/cart-provider";
 
@@ -27,9 +26,7 @@ export function CartContent() {
     <div className="cart-layout">
       <div className="cart-items">
         {items.map((item) => {
-          const product = products.find((entry) => entry.id === item.productId);
-          if (!product) return null;
-
+          const product = item.product;
           return (
             <article className="cart-item" key={product.id}>
               <div className={`cart-item-art ${product.tone}`} aria-hidden="true">
@@ -40,20 +37,20 @@ export function CartContent() {
                 <h2><Link href={`/products/${product.id}`}>{product.name}</Link></h2>
                 <span className="cart-seller">Sold by {product.sellerName}</span>
                 <strong>{formatPrice(product.priceKobo)}</strong>
-                <button className="remove-item" onClick={() => removeItem(product.id)} type="button">Remove</button>
+                <button className="remove-item" onClick={() => void removeItem(product.id)} type="button">Remove</button>
               </div>
               <div className="quantity-control" aria-label={`Quantity for ${product.name}`}>
                 <button
                   aria-label="Decrease quantity"
                   disabled={item.quantity <= 1}
-                  onClick={() => updateQuantity(product.id, item.quantity - 1)}
+                  onClick={() => void updateQuantity(product.id, item.quantity - 1)}
                   type="button"
                 >−</button>
                 <span>{item.quantity}</span>
                 <button
                   aria-label="Increase quantity"
                   disabled={item.quantity >= product.stockQuantity}
-                  onClick={() => updateQuantity(product.id, item.quantity + 1)}
+                  onClick={() => void updateQuantity(product.id, item.quantity + 1)}
                   type="button"
                 >+</button>
               </div>
