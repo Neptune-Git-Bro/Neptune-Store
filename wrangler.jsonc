@@ -21,5 +21,8 @@
       "database_id": "9c84b218-3bec-4b02-907b-2fc851925b89",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  "vars": {
+    "ADMIN_EMAILS": "rulemoni8@gmail.com"
+  }
 }
