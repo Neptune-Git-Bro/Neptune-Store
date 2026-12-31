@@ -1,7 +1,12 @@
 import { ProductExplorer } from "@/components/product-explorer";
 import { CartLink } from "@/components/cart-link";
+import { getProductsFromDatabase } from "@/lib/product-records";
 
-export default function HomePage() {
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const products = await getProductsFromDatabase();
+
   return (
     <main>
       <div className="announcement">A better way to shop independent. Discover something good today.</div>
@@ -52,7 +57,7 @@ export default function HomePage() {
           <div><div className="eyebrow">A FEW GOOD THINGS</div><h2>Worth a closer look.</h2><p>Handpicked finds from sellers you&apos;ll love.</p></div>
           <a className="view-all" href="#categories">View all products <span>→</span></a>
         </div>
-        <ProductExplorer />
+        <ProductExplorer products={products} />
       </section>
 
       <section className="seller-banner" id="sell">
