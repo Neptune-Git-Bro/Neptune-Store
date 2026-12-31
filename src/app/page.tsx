@@ -11,14 +11,14 @@ export default async function HomePage() {
     <main>
       <div className="announcement">A better way to shop independent. Discover something good today.</div>
       <header className="site-header">
-        <a className="brand" href="#" aria-label="MarketHub home">
+        <a className="brand" href="#" aria-label="Neptune Store home">
           <span className="brand-mark">M</span>
-          <span>market<span className="brand-light">hub</span></span>
+          <span>Neptune<span className="brand-light"> Store</span></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
           <a className="active" href="#shop">Discover</a>
           <a href="#categories">Categories</a>
-          <a href="#sell">Sell on MarketHub</a>
+          <a href="#sell">Sell on Neptune Store</a>
         </nav>
         <div className="header-actions">
           <CartLink />
@@ -61,11 +61,11 @@ export default async function HomePage() {
       </section>
 
       <section className="seller-banner" id="sell">
-        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="#signup">Start selling on MarketHub <span>↗</span></a></div>
+        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="#signup">Start selling on Neptune Store <span>↗</span></a></div>
         <div className="seller-art"><span className="seller-spark">✳</span><div className="seller-circle">YOUR<br /><b>BRAND</b><br />BELONGS<br />HERE.</div><span className="seller-caption">INDEPENDENT BY NATURE.</span></div>
       </section>
 
-      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark">M</span><span>market<span className="brand-light">hub</span></span></a><span>Good finds bring us together.</span><span>© 2026 MarketHub. Built with ambition.</span></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark">M</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
     </main>
   );
 }
