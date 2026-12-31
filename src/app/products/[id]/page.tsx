@@ -20,15 +20,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <main>
-      <div className="announcement">Discover independent sellers on MarketHub.</div>
+      <div className="announcement">Discover independent sellers on Neptune Store.</div>
       <header className="site-header">
-        <Link className="brand" href="/" aria-label="MarketHub home">
-          <span className="brand-mark">M</span>
-          <span>market<span className="brand-light">hub</span></span>
+        <Link className="brand" href="/" aria-label="Neptune Store home">
+          <span className="brand-mark">N</span>
+          <span>Neptune<span className="brand-light"> Store</span></span>
         </Link>
         <div className="header-actions">
           <CartLink />
-          <Link className="sign-in" href="/#shop">← Back to marketplace</Link>
+          <Link className="sign-in" href="/#shop">Back to marketplace</Link>
         </div>
       </header>
 
@@ -54,8 +54,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
             </span>
           </div>
           <AddToCartButton productId={product.id} disabled={product.stockQuantity < 1} />
-          <p className="demo-notice">Your cart is saved securely in the MarketHub database and linked to this browser.</p>
-          <Link className="text-link detail-continue-link" href="/#shop">Continue shopping →</Link>
+          <p className="demo-notice">Your cart is saved securely in the Neptune Store database and linked to this browser.</p>
+          <Link className="text-link detail-continue-link" href="/#shop">Continue shopping</Link>
         </div>
       </section>
     </main>
