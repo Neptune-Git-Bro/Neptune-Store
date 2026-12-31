@@ -4,7 +4,8 @@ import { getDatabase } from "@/lib/d1";
 
 const SESSION_COOKIE = "neptune_session";
 const SESSION_SECONDS = 60 * 60 * 24 * 14;
-const ITERATIONS = 210_000;
+// Cloudflare Workers Web Crypto supports up to 100,000 PBKDF2 iterations.
+const ITERATIONS = 100_000;
 
 type AuthAccountRow = {
   id: string;
@@ -36,7 +37,7 @@ export async function hashPassword(password: string): Promise<string> {
 export async function verifyPassword(password: string, stored: string): Promise<boolean> {
   const [scheme, iterationText, saltText, expectedText] = stored.split("$");
   const iterations = Number(iterationText);
-  if (scheme !== "pbkdf2_sha256" || !Number.isSafeInteger(iterations) || iterations < 100_000 || iterations > 500_000 || !saltText || !expectedText) return false;
+  if (scheme !== "pbkdf2_sha256" || !Number.isSafeInteger(iterations) || iterations < 100_000 || iterations > 100_000 || !saltText || !expectedText) return false;
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
   const saltBytes = fromBase64(saltText);
   const salt = new ArrayBuffer(saltBytes.byteLength);
