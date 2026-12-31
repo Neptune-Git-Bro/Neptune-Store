@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProductExplorer } from "@/components/product-explorer";
 import { CartLink } from "@/components/cart-link";
 import { getProductsFromDatabase } from "@/lib/product-records";
@@ -65,7 +66,7 @@ export default async function HomePage() {
         <div className="seller-art"><span className="seller-spark">✳</span><div className="seller-circle">YOUR<br /><b>BRAND</b><br />BELONGS<br />HERE.</div><span className="seller-caption">INDEPENDENT BY NATURE.</span></div>
       </section>
 
-      <footer className="footer"><a className="brand footer-brand" href="/"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
+      <footer className="footer"><Link className="brand footer-brand" href="/"><span className="brand-mark" aria-hidden="true" /><span>Neptune<span className="brand-light"> Store</span></span></Link><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
     </main>
   );
 }
