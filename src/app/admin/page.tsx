@@ -17,6 +17,7 @@ export default async function AdminPage() {
         </Link>
         <div className="admin-header-actions">
           <span>ADMINISTRATION</span>
+          <Link className="sign-in" href="/admin/orders">Orders</Link>
           <Link className="sign-in" href="/admin/sellers">Seller reviews</Link>
           <form action="/api/auth/logout" method="post"><button className="sign-in" type="submit">Sign out</button></form>
         </div>
