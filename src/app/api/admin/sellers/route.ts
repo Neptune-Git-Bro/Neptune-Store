@@ -27,7 +27,8 @@ export async function GET() {
 
 export async function PATCH(request: Request) {
   try {
-    if (!await requireAdmin()) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
+    const admin = await requireAdmin();
+    if (!admin) return NextResponse.json({ error: "Admin access required." }, { status: 403 });
     const body: unknown = await request.json();
     if (!body || typeof body !== "object") return NextResponse.json({ error: "Invalid review request." }, { status: 400 });
     const data = body as Record<string, unknown>;
@@ -43,7 +44,9 @@ export async function PATCH(request: Request) {
     if (!seller) return NextResponse.json({ error: "This application is no longer pending." }, { status: 409 });
     await db.batch([
       db.prepare("UPDATE sellers SET status=?,updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=? AND status='pending'").bind(status,sellerId),
-      db.prepare("UPDATE auth_accounts SET status=? WHERE seller_id=? AND account_type='seller' AND status='pending'").bind(status,sellerId)
+      db.prepare("UPDATE auth_accounts SET status=? WHERE seller_id=? AND account_type='seller' AND status='pending'").bind(status,sellerId),
+      db.prepare("INSERT INTO admin_audit_logs (id,admin_account_id,action,target_type,target_id,details_json) VALUES (?,?,?,?,?,?)")
+        .bind(crypto.randomUUID(),admin.id,"seller_"+decision,"seller",sellerId,JSON.stringify({newStatus:status}))
     ]);
     return NextResponse.json({ message: decision === "approve" ? "Seller approved." : "Seller application rejected." });
   } catch {
