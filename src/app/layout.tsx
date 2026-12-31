@@ -4,8 +4,8 @@ import { CartProvider } from "@/components/cart-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "MarketHub | Discover. Shop. Sell.",
-  description: "Discover great products from independent sellers on MarketHub."
+  title: "Neptune Store | Discover. Shop. Sell.",
+  description: "Discover great products from independent sellers on Neptune Store."
 };
 
 export default function RootLayout({
