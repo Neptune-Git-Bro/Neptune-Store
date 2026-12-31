@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminSellersPage() {
   const account = await getCurrentAccount();
-  if (!account || account.status !== "active" || !isAdminAccount(account)) redirect("/");
+  if (!account || !isAdminAccount(account)) redirect("/");
   return (
     <main className="portal-page admin-page">
       <header className="site-header">
