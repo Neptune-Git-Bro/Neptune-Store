@@ -52,14 +52,14 @@ export function AdminOverview() {
     </section>
     <section className="admin-management-links">
       <Link href="/admin/sellers"><strong>Seller applications</strong><span>Review and approve seller accounts</span></Link>
-      <div><strong>Customer management</strong><span>Customer totals are live above. Detailed account tools are next.</span></div>
-      <div><strong>Product oversight</strong><span>Recent listings and stock levels are shown below.</span></div>
-      <div><strong>Order monitoring</strong><span>Recent orders and order value are shown below.</span></div>
+      <Link href="/admin/customers"><strong>Customer management</strong><span>View registered customer accounts</span></Link>
+      <Link href="/admin/products"><strong>Product oversight</strong><span>Review listings, prices and stock levels</span></Link>
+      <Link href="/admin/orders"><strong>Order monitoring</strong><span>Monitor order records and payment totals</span></Link>
       <div><strong>Platform settings</strong><span>Administrator and store configuration tools are planned next.</span></div>
     </section>
     <div className="admin-data-columns">
       <section className="admin-data-panel">
-        <div className="admin-panel-heading"><h2>Recent orders</h2><span>Latest activity</span></div>
+        <div className="admin-panel-heading"><h2>Recent orders</h2><Link href="/admin/orders">View all</Link></div>
         {!data?.latestOrders.length ? <p className="admin-data-empty">{loading ? "Loading orders..." : "No orders have been placed yet."}</p> :
           data.latestOrders.map(order => <article className="admin-data-row" key={order.id}>
             <div><strong>{order.order_number}</strong><span>{order.customer_name || "Customer"} · {new Date(order.created_at).toLocaleDateString()}</span></div>
@@ -67,7 +67,7 @@ export function AdminOverview() {
           </article>)}
       </section>
       <section className="admin-data-panel">
-        <div className="admin-panel-heading"><h2>Recent products</h2><span>Latest activity</span></div>
+        <div className="admin-panel-heading"><h2>Recent products</h2><Link href="/admin/products">View all</Link></div>
         {!data?.latestProducts.length ? <p className="admin-data-empty">{loading ? "Loading products..." : "No products have been added yet."}</p> :
           data.latestProducts.map(product => <article className="admin-data-row" key={product.id}>
             <div><strong>{product.name}</strong><span>{product.seller_name || "Seller"} · {product.stock_quantity} in stock</span></div>
