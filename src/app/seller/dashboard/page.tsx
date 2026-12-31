@@ -39,7 +39,7 @@ export default async function SellerDashboardPage() {
         </div>
       </section>
       {isApproved ? (
-        <div className="seller-dashboard-content"><SellerProductManager /></div>
+        <div className="seller-dashboard-content"><div className="seller-dashboard-shortcuts"><Link className="primary-button" href="/seller/orders">Manage customer orders</Link></div><SellerProductManager /></div>
       ) : (
         <section className="seller-pending-panel">
           <h2>What happens next?</h2>
