@@ -30,7 +30,7 @@ export async function GET() {
       SELECT id,name,description,category,price_kobo,compare_at_price_kobo,
              stock_quantity,status,image_url,created_at,updated_at
       FROM products WHERE seller_id=? ORDER BY created_at DESC
-    `).bind(access.sellerId).all();
+    `).bind(access.sellerId).all<Record<string, unknown>>();
     return NextResponse.json({ products: results });
   } catch {
     return NextResponse.json({ error: "Could not load your products." }, { status: 503 });
@@ -60,12 +60,12 @@ export async function POST(request: Request) {
       catch { return NextResponse.json({ error: "Product image must be a valid HTTPS URL." }, { status: 400 }); }
     }
     const db = getDatabase();
-    const id = String(Date.now()) + String(Math.floor(Math.random() * 9000 + 1000));
+    const id = String(Date.now());
     const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") + "-" + id.slice(-6);
     await db.prepare(`
       INSERT INTO products (id,seller_id,name,slug,description,category,price_kobo,stock_quantity,status,image_url)
       VALUES (?,?,?,?,?,?,?,?,?,?)
-    `).bind(id,access.sellerId,name,slug,description,category,Math.round(priceNaira * 100),stockQuantity,stockQuantity > 0 ? "active" : "draft",imageUrl).run();
+    `).bind(id,access.sellerId,name,slug,description,category as string,Math.round(priceNaira * 100),stockQuantity,stockQuantity > 0 ? "active" : "draft",imageUrl).run();
     return NextResponse.json({ message: "Product created.", id }, { status: 201 });
   } catch {
     return NextResponse.json({ error: "Product could not be created. Please try again." }, { status: 503 });
