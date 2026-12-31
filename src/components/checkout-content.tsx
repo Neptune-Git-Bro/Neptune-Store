@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { formatPrice } from "@/lib/format-price";
 
@@ -11,6 +12,7 @@ type CheckoutData = {
 };
 
 export function CheckoutContent() {
+  const router=useRouter();
   const [data,setData] = useState<CheckoutData|null>(null);
   const [loading,setLoading] = useState(true);
   const [submitting,setSubmitting] = useState(false);
@@ -21,7 +23,7 @@ export function CheckoutContent() {
     let active=true;
     void fetch("/api/checkout",{cache:"no-store"}).then(async response=>{
       const result=await response.json() as CheckoutData & {error?:string};
-      if(response.status===401){window.location.href="/account/sign-in?next=/checkout";return;}
+      if(response.status===401){router.push("/account/sign-in?next=/checkout");return;}
       if(!response.ok) throw new Error(result.error||"Could not load checkout.");
       if(active){
         setData(result);
@@ -30,7 +32,7 @@ export function CheckoutContent() {
     }).catch(err=>{if(active)setError(err instanceof Error?err.message:"Could not load checkout.");})
       .finally(()=>{if(active)setLoading(false);});
     return ()=>{active=false;};
-  },[]);
+  },[router]);
 
   function update(field:keyof typeof form,value:string){
     setForm(current=>({...current,[field]:value}));
