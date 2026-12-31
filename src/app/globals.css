@@ -506,3 +506,28 @@ html[data-theme="dark"] .checkout-field-grid input:disabled{background:#283128}
 .seller-orders-back{display:inline-block;margin-top:22px;font-size:11px;font-weight:700}
 html[data-theme="dark"] .seller-order-card,html[data-theme="dark"] .seller-orders-empty{background:#1b221c}
 @media(max-width:700px){.seller-orders-panel{padding:0 5% 55px}.seller-orders-toolbar{align-items:flex-start;flex-direction:column}.seller-order-card{padding:15px}}
+
+
+.customer-orders-intro{max-width:1120px;margin:55px auto 24px;padding:0 7%}
+.customer-orders-intro h1{font-family:Georgia,serif;font-size:clamp(38px,5vw,56px);font-weight:400;letter-spacing:-1.8px;margin:12px 0}
+.customer-orders-intro p{font-size:11px;color:var(--muted)}
+.customer-order-history{max-width:1120px;margin:0 auto;padding:0 7% 70px}
+.customer-order-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:16px}
+.customer-order-heading h2{font-size:17px;margin:0 0 5px}
+.customer-order-heading p{font-size:10px;color:var(--muted);margin:0}
+.customer-order-list{display:grid;gap:13px}
+.customer-order-card,.customer-orders-empty{border:1px solid var(--line);border-radius:8px;padding:18px;background:#fffefa}
+.customer-order-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.customer-order-card-heading p{font-size:10px;color:var(--muted);margin:7px 0 0}
+.customer-order-status{padding:6px 9px;border-radius:20px;background:#edf0e8;color:var(--green);font-size:9px;font-weight:700;text-transform:capitalize}
+.customer-order-status.cancelled,.customer-order-status.refunded{background:#f6e9e6;color:#934c3e}
+.customer-order-lines{display:grid;gap:10px;padding:15px 0;border-bottom:1px solid var(--line)}
+.customer-order-line{display:flex;justify-content:space-between;gap:12px;font-size:10px}
+.customer-order-line>div{display:grid;gap:5px}
+.customer-order-line>div span{font-size:9px;color:var(--muted);text-transform:capitalize}
+.customer-order-total{display:flex;justify-content:space-between;padding-top:13px;font-size:11px}
+.customer-orders-empty h3{font-size:15px;margin:0 0 6px}
+.customer-orders-empty p{font-size:10px;color:var(--muted);margin:0 0 15px}
+.account-orders-link{color:var(--green);font-size:11px}
+html[data-theme="dark"] .customer-order-card,html[data-theme="dark"] .customer-orders-empty{background:#1b221c}
+@media(max-width:700px){.customer-orders-intro,.customer-order-history{padding-left:5%;padding-right:5%}.customer-order-heading{align-items:flex-start;flex-direction:column}}
