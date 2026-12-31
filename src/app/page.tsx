@@ -12,7 +12,7 @@ export default async function HomePage() {
       <div className="announcement">A better way to shop independent. Discover something good today.</div>
       <header className="site-header">
         <a className="brand" href="#" aria-label="Neptune Store home">
-          <span className="brand-mark">M</span>
+          <span className="brand-mark">N</span>
           <span>Neptune<span className="brand-light"> Store</span></span>
         </a>
         <nav className="main-nav" aria-label="Main navigation">
@@ -23,7 +23,7 @@ export default async function HomePage() {
         <div className="header-actions">
           <CartLink />
           <a className="sign-in" href="#signin">Sign in</a>
-          <a className="header-cta" href="#signup">Get started <span>↗</span></a>
+          <a className="header-cta" href="#signup">Get started</a>
         </div>
       </header>
 
@@ -33,8 +33,8 @@ export default async function HomePage() {
           <h1>Good finds.<br /><span>Great stories.</span></h1>
           <p>Discover thoughtful products from independent sellers. Find your next favourite thing, all in one place.</p>
           <div className="hero-actions">
-            <a className="primary-button" href="#shop">Explore the marketplace <span>↗</span></a>
-            <a className="text-link" href="#sell">I&apos;m a seller <span>→</span></a>
+            <a className="primary-button" href="#shop">Explore the marketplace</a>
+            <a className="text-link" href="#sell">I&apos;m a seller</a>
           </div>
           <div className="hero-proof"><div className="avatar-stack"><i>J</i><i>A</i><i>K</i><i>+</i></div><span><strong>Local sellers,</strong> one happy marketplace.</span></div>
         </div>
@@ -55,17 +55,17 @@ export default async function HomePage() {
       <section className="shop-section" id="shop">
         <div className="section-heading">
           <div><div className="eyebrow">A FEW GOOD THINGS</div><h2>Worth a closer look.</h2><p>Handpicked finds from sellers you&apos;ll love.</p></div>
-          <a className="view-all" href="#categories">View all products <span>→</span></a>
+          <a className="view-all" href="#categories">View all products</a>
         </div>
         <ProductExplorer products={products} />
       </section>
 
       <section className="seller-banner" id="sell">
-        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="#signup">Start selling on Neptune Store <span>↗</span></a></div>
+        <div><div className="eyebrow">BUILT FOR THE DOERS</div><h2>Your store deserves<br />a bigger stage.</h2><p>Bring your products to a community ready to discover them. Your next customer is closer than you think.</p><a className="primary-button light-button" href="#signup">Start selling on Neptune Store</a></div>
         <div className="seller-art"><span className="seller-spark">✳</span><div className="seller-circle">YOUR<br /><b>BRAND</b><br />BELONGS<br />HERE.</div><span className="seller-caption">INDEPENDENT BY NATURE.</span></div>
       </section>
 
-      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark">M</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
+      <footer className="footer"><a className="brand footer-brand" href="#"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></a><span>Good finds bring us together.</span><span>© 2026 Neptune Store. Built with ambition.</span></footer>
     </main>
   );
 }
