@@ -5,9 +5,9 @@ import { useRouter } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
-type AccountFormProps = { mode: "login" | "register" };
+type AccountFormProps = { mode: "login" | "register"; nextPath?: string };
 
-export function AccountForm({ mode }: AccountFormProps) {
+export function AccountForm({ mode, nextPath }: AccountFormProps) {
   const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -42,7 +42,8 @@ export function AccountForm({ mode }: AccountFormProps) {
         setError(result.error || "Something went wrong. Please try again.");
         return;
       }
-      router.replace(result.account.accountType === "seller" ? "/seller/dashboard" : "/account");
+      const destination = result.account.accountType === "seller" ? "/seller/dashboard" : (nextPath && nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/account");
+      router.replace(destination);
       router.refresh();
     } catch {
       setError("We could not reach Neptune Store. Check your connection and try again.");
