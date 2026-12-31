@@ -33,9 +33,9 @@ export function ProductExplorer({ products }: { products: Product[] }) {
       <div className="product-grid">
         {visibleProducts.map((product) => (
           <article className="product-card" key={product.id}>
-            <Link className={`product-art ${product.tone}`} href={`/products/${product.id}`} aria-label={`View ${product.name}`}>
+            <Link className={`product-art ${product.tone}`} href={`/products/${product.id}`} aria-label={`View ${product.name}`} style={product.imageUrl ? { backgroundImage: `url("${product.imageUrl}")`, backgroundSize: "cover", backgroundPosition: "center" } : undefined}>
               {product.badge && <span className="product-badge">{product.badge}</span>}
-              <span className="product-emoji">{product.icon}</span>
+              {!product.imageUrl && <span className="product-emoji">{product.icon}</span>}
             </Link>
             <div className="product-info">
               <div className="product-category">{product.category}</div>
