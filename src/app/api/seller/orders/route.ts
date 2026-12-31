@@ -27,7 +27,7 @@ export async function GET() {
       FROM order_items oi
       JOIN orders o ON o.id=oi.order_id
       JOIN customers c ON c.id=o.customer_id
-      WHERE oi.seller_id=? AND o.status NOT IN ('cancelled','refunded')
+      WHERE oi.seller_id=? AND o.status IN ('paid','processing','shipped','delivered')
       ORDER BY o.created_at DESC LIMIT 200
     `).bind(access.sellerId).all<Record<string,unknown>>();
     return NextResponse.json({orders:results});
