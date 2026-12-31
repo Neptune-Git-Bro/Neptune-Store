@@ -1,19 +1,10 @@
 import Link from "next/link";
-
-export default function AccountPage() {
-  return (
-    <main className="portal-page">
-      <header className="site-header">
-        <Link className="brand" href="/" aria-label="Neptune Store home"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></Link>
-        <Link className="sign-in" href="/#shop">Shop</Link>
-      </header>
-      <section className="portal-card">
-        <div className="eyebrow">YOUR ACCOUNT</div>
-        <h1>Your Neptune Store account.</h1>
-        <p>Customer profiles, saved details and order history will be available here after secure sign in is ready.</p>
-        <div className="portal-notice"><strong>Account features are being built.</strong><span>Your shopping cart remains available while account features are under development.</span></div>
-        <div className="portal-actions"><Link className="primary-button" href="/account/sign-in">Sign in</Link><Link className="text-link" href="/account/register">Create an account</Link></div>
-      </section>
-    </main>
-  );
+import { redirect } from "next/navigation";
+import { getCurrentAccount } from "@/lib/auth";
+export const dynamic = "force-dynamic";
+export default async function AccountPage() {
+  const account = await getCurrentAccount();
+  if (!account) redirect("/account/sign-in");
+  if (account.account_type === "seller") redirect("/seller/dashboard");
+  return <main className="portal-page"><header className="site-header"><Link className="brand" href="/" aria-label="Neptune Store home"><span className="brand-mark">N</span><span>Neptune<span className="brand-light"> Store</span></span></Link><form action="/api/auth/logout" method="post"><button className="sign-in" type="submit">Sign out</button></form></header><section className="portal-card"><div className="eyebrow">CUSTOMER ACCOUNT</div><h1>Welcome, {account.full_name}.</h1><p>{account.email}</p><div className="dashboard-preview"><div><span>ACCOUNT</span><strong>Active</strong></div><div><span>ORDERS</span><strong>Order history coming next</strong></div><div><span>PROFILE</span><strong>Details coming next</strong></div></div><div className="portal-notice"><strong>Your account is ready.</strong><span>Order history and profile management are next. Your account is securely stored in Neptune Store.</span></div><Link className="primary-button" href="/#shop">Continue shopping</Link></section></main>;
 }
