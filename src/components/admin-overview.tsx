@@ -7,6 +7,7 @@ type Overview = {
   stats: { customers:number; sellers:number; pendingSellers:number; products:number; activeProducts:number; orders:number; revenueKobo:number };
   latestOrders: { id:string; order_number:string; status:string; total_kobo:number; created_at:string; customer_name:string|null }[];
   latestProducts: { id:string; name:string; status:string; price_kobo:number; stock_quantity:number; seller_name:string|null }[];
+  latestActivity: { id:string; action:string; target_type:string; target_id:string; created_at:string; admin_name:string|null }[];
 };
 
 const money = (kobo:number) => new Intl.NumberFormat("en-NG", { style:"currency", currency:"NGN", maximumFractionDigits:0 }).format(kobo / 100);
@@ -75,5 +76,13 @@ export function AdminOverview() {
           </article>)}
       </section>
     </div>
+    <section className="admin-data-panel admin-activity-panel">
+      <div className="admin-panel-heading"><h2>Admin activity log</h2><span>Latest 8 actions</span></div>
+      {!data?.latestActivity.length ? <p className="admin-data-empty">No admin actions recorded yet.</p> :
+        data.latestActivity.map(item => <article className="admin-data-row" key={item.id}>
+          <div><strong>{item.action.replaceAll("_"," ")}</strong><span>{item.target_type} · {item.target_id}</span></div>
+          <div><strong>{item.admin_name || "Administrator"}</strong><span>{new Date(item.created_at).toLocaleString()}</span></div>
+        </article>)}
+    </section>
   </div>;
 }
