@@ -421,3 +421,16 @@ html[data-theme="dark"] .admin-table-scroll{background:#1b221c}
 html[data-theme="dark"] .admin-record-table th{background:#202820}
 html[data-theme="dark"] .admin-record-table tbody tr:hover{background:#202820}
 @media(max-width:700px){.admin-resource-content{padding:0 5% 55px}}
+
+
+.admin-row-actions{display:flex;flex-wrap:wrap;gap:6px;min-width:120px}
+.admin-row-action{border:1px solid var(--line);border-radius:7px;padding:7px 9px;background:transparent;color:var(--foreground);font:inherit;font-size:9px;cursor:pointer;white-space:nowrap}
+.admin-row-action:hover{background:#edf0e8}
+.admin-row-action:disabled{opacity:.5;cursor:wait}
+.admin-no-action{font-size:9px;color:var(--muted)}
+.admin-action-notice{padding:11px 13px;margin:0 0 14px;border:1px solid #9dbb9d;border-radius:8px;color:#315d35;background:#f0f7ee;font-size:11px}
+.admin-activity-panel{margin:22px 7% 65px}
+.admin-activity-panel .admin-panel-heading span{font-size:10px;color:var(--muted)}
+html[data-theme="dark"] .admin-row-action:hover{background:#273328}
+html[data-theme="dark"] .admin-action-notice{background:#1d3021;color:#b7d8b8;border-color:#456a49}
+@media(max-width:700px){.admin-activity-panel{margin:18px 5% 45px}}
