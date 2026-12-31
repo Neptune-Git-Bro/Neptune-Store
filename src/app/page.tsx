@@ -1,32 +1,5 @@
-type Product = {
-  id: number;
-  name: string;
-  category: string;
-  price: number;
-  oldPrice?: number;
-  rating: number;
-  reviews: number;
-  badge?: string;
-  icon: string;
-  tone: string;
-};
-
-const products: Product[] = [
-  { id: 1, name: "Studio Wireless Headphones", category: "Electronics", price: 68500, oldPrice: 82000, rating: 4.8, reviews: 124, badge: "Bestseller", icon: "🎧", tone: "lavender" },
-  { id: 2, name: "Everyday Classic Sneakers", category: "Fashion", price: 42000, rating: 4.7, reviews: 86, badge: "Popular", icon: "👟", tone: "sand" },
-  { id: 3, name: "Minimal Ceramic Desk Lamp", category: "Home & Living", price: 28500, oldPrice: 35000, rating: 4.9, reviews: 52, icon: "💡", tone: "mint" },
-  { id: 4, name: "Everyday Smart Watch", category: "Electronics", price: 79500, rating: 4.6, reviews: 203, icon: "⌚", tone: "blue" }
-];
-
-const categories = ["All products", "Electronics", "Fashion", "Home & Living", "Beauty", "Sports"];
-
-function formatPrice(price: number): string {
-  return new Intl.NumberFormat("en-NG", {
-    style: "currency",
-    currency: "NGN",
-    maximumFractionDigits: 0
-  }).format(price);
-}
+import { categories, products } from "@/lib/products";
+import { formatPrice } from "@/lib/format-price";
 
 export default function HomePage() {
   return (
@@ -95,7 +68,7 @@ export default function HomePage() {
                 <div className="product-category">{product.category}</div>
                 <h3>{product.name}</h3>
                 <div className="rating"><span>★</span> {product.rating} <small>({product.reviews} reviews)</small></div>
-                <div className="price-row"><strong>{formatPrice(product.price)}</strong>{product.oldPrice && <del>{formatPrice(product.oldPrice)}</del>}</div>
+                <div className="price-row"><strong>{formatPrice(product.priceKobo)}</strong>{product.oldPrice && <del>{formatPrice(product.oldPriceKobo!)}</del>}</div>
               </div>
             </article>
           ))}
