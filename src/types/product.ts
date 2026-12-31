@@ -18,4 +18,7 @@ export type Product = {
   badge?: string;
   icon: string;
   tone: ProductTone;
+  description: string;
+  sellerName: string;
+  stockQuantity: number;
 };
