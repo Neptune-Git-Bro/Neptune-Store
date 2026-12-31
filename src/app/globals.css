@@ -249,3 +249,10 @@ button{font:inherit;cursor:pointer}
  .seller-product-actions button{padding:3px 0}
  .seller-pending-panel{margin:0 5% 55px;padding:25px 20px}
 }
+
+/* Account password visibility controls */
+.account-form .password-field{position:relative;display:flex;align-items:center;width:100%}
+.account-form .password-field input{padding-right:52px}
+.account-form .password-visibility{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:40px;height:40px;display:grid;place-items:center;border:0;background:transparent;color:#687267;border-radius:4px}
+.account-form .password-visibility:hover{background:#f0f2eb;color:var(--green)}
+.account-form .password-visibility:focus-visible{outline:2px solid var(--green);outline-offset:1px}
