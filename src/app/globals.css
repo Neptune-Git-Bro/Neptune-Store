@@ -531,3 +531,44 @@ html[data-theme="dark"] .seller-order-card,html[data-theme="dark"] .seller-order
 .account-orders-link{color:var(--green);font-size:11px}
 html[data-theme="dark"] .customer-order-card,html[data-theme="dark"] .customer-orders-empty{background:#1b221c}
 @media(max-width:700px){.customer-orders-intro,.customer-order-history{padding-left:5%;padding-right:5%}.customer-order-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Admin order monitoring */
+.admin-orders-panel{max-width:1120px;margin:0 auto;padding:0 7% 75px}
+.admin-orders-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.admin-orders-toolbar h2{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:9px 0 5px}
+.admin-orders-toolbar p{font-size:10px;color:var(--muted);margin:0}
+.admin-orders-filters{display:flex;align-items:end;gap:14px;margin-bottom:18px;padding:17px;border:1px solid var(--line);background:#fffefa}
+.admin-orders-filters form{flex:1;min-width:0}
+.admin-orders-filters label{display:grid;gap:7px;font-size:10px;font-weight:700}
+.admin-orders-filters form>div{display:flex;gap:8px}
+.admin-orders-filters input,.admin-orders-filters select{min-height:40px;padding:9px 11px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:11px;min-width:0}
+.admin-orders-filters input{width:100%}
+.admin-orders-filters select{min-width:145px}
+.admin-orders-filters button{border:0;background:var(--green);color:white;padding:0 15px;font-size:10px;font-weight:700}
+.admin-order-list{display:grid;gap:12px}
+.admin-order-card,.admin-orders-empty{padding:19px;border:1px solid var(--line);background:#fffefa}
+.admin-order-card-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.admin-order-card-heading h3{font-size:15px;margin:8px 0 5px}
+.admin-order-card-heading p{font-size:9px;color:var(--muted);margin:0}
+.admin-order-status{padding:7px 10px;border-radius:20px;background:#edf0e8;color:var(--green);font-size:9px;font-weight:700;text-transform:capitalize;white-space:nowrap}
+.admin-order-status.cancelled,.admin-order-status.refunded{background:#f6e9e6;color:#934c3e}
+.admin-order-status.pending{background:#f5f0e2;color:#80652c}
+.admin-order-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}
+.admin-order-facts>div{display:grid;gap:5px}
+.admin-order-facts span,.admin-order-facts small{font-size:9px;color:var(--muted)}
+.admin-order-facts strong{font-size:11px;overflow-wrap:anywhere}
+.admin-order-details{padding-top:14px}
+.admin-order-details summary{font-size:10px;font-weight:700;color:var(--green);cursor:pointer}
+.admin-order-detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 0}
+.admin-order-detail-grid p{display:grid;gap:5px;margin:0;min-width:0}
+.admin-order-detail-grid strong,.admin-order-fulfillment strong{font-size:9px}
+.admin-order-detail-grid span,.admin-order-fulfillment span{font-size:10px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.admin-order-fulfillment{display:grid;gap:6px;padding:13px;background:#f3f5ee}
+.admin-orders-empty{display:grid;gap:7px;text-align:center;padding:35px;font-size:11px}
+.admin-orders-empty span,.admin-orders-footnote{font-size:10px;color:var(--muted)}
+.admin-orders-footnote{margin-top:15px;line-height:1.6}
+html[data-theme="dark"] .admin-orders-filters,html[data-theme="dark"] .admin-order-card,html[data-theme="dark"] .admin-orders-empty{background:#1b221c}
+html[data-theme="dark"] .admin-order-fulfillment{background:#202820}
+@media(max-width:700px){.admin-orders-panel{padding:0 5% 55px}.admin-orders-toolbar{align-items:flex-start;flex-direction:column}.admin-orders-filters{align-items:stretch;flex-direction:column}.admin-orders-filters select{width:100%}}
+@media(max-width:440px){.admin-order-card{padding:14px}.admin-order-detail-grid{grid-template-columns:1fr}.admin-order-facts{gap:8px}.admin-orders-filters form>div{flex-direction:column}.admin-orders-filters button{min-height:39px}}
