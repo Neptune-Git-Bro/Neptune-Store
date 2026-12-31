@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { categories, products } from "@/lib/products";
 import { formatPrice } from "@/lib/format-price";
 
@@ -50,7 +51,7 @@ export function ProductExplorer() {
             </div>
             <div className="product-info">
               <div className="product-category">{product.category}</div>
-              <h3>{product.name}</h3>
+              <h3><Link className="product-title-link" href={`/products/${product.id}`}>{product.name}</Link></h3>
               <div className="rating">
                 <span>★</span> {product.rating}{" "}
                 <small>({product.reviews} reviews)</small>
