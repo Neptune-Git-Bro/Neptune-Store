@@ -65,10 +65,10 @@ export function CartContent() {
         <div><span>Subtotal</span><strong>{formatPrice(subtotalKobo)}</strong></div>
         <div><span>Delivery</span><span>Calculated at checkout</span></div>
         <div className="cart-total"><span>Total</span><strong>{formatPrice(subtotalKobo)}</strong></div>
-        <button className="primary-button checkout-button" disabled type="button">
-          Checkout coming next
-        </button>
-        <p>Delivery and payment will be calculated securely during checkout.</p>
+        <Link className="primary-button checkout-button" href="/checkout">
+          Continue to checkout
+        </Link>
+        <p>Secure payment is handled by Paystack. Delivery is currently waived.</p>
       </aside>
     </div>
   );
