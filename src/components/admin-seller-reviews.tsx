@@ -32,6 +32,8 @@ export function AdminSellerReviews() {
     }
   }, []);
 
+  // Fetch pending applications after the dashboard mounts.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); }, [load]);
 
   async function review(sellerId: string, decision: "approve" | "reject") {
@@ -68,7 +70,7 @@ export function AdminSellerReviews() {
       {message && <p className="form-success" role="status">{message}</p>}
       {error && <p className="form-error" role="alert">{error}</p>}
       {loading ? <p className="admin-empty">Loading seller applications...</p> : sellers.length === 0 ? (
-        <div className="admin-empty"><strong>You're all caught up.</strong><span>There are no pending seller applications right now.</span></div>
+        <div className="admin-empty"><strong>You&apos;re all caught up.</strong><span>There are no pending seller applications right now.</span></div>
       ) : (
         <div className="admin-application-list">
           {sellers.map((seller) => (
