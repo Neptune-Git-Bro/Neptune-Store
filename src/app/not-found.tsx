@@ -6,7 +6,7 @@ export default function NotFound() {
       <div style={{ textAlign: "center" }}>
         <p style={{ color: "#315b43", fontWeight: 700 }}>MARKETHUB</p>
         <h1>Page not found</h1>
-        <p>That page doesn't exist yet. Let's get you back to the marketplace.</p>
+        <p>That page doesn&apos;t exist yet. Let&apos;s get you back to the marketplace.</p>
         <Link href="/" style={{ color: "#315b43", fontWeight: 700 }}>Back to home →</Link>
       </div>
     </main>
