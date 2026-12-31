@@ -21,6 +21,7 @@ export default async function HomePage() {
           <a className="active" href="#shop">Discover</a>
           <a href="#categories">Categories</a>
           <a href="/sell">Sell on Neptune Store</a>
+          <a className="mobile-sign-in" href="/account/sign-in">Sign in</a>
         </nav>
         <div className="header-actions">
           <ThemeToggle />
