@@ -42,7 +42,8 @@ export async function POST(request: Request) {
     if (!account) return NextResponse.json({ error: "Could not create your account." }, { status: 500 });
     await createSession(id);
     return NextResponse.json({ account: publicAccount(account) }, { status: 201 });
-  } catch {
+  } catch (error) {
+    console.error("Neptune Store registration failed:", error instanceof Error ? error.message : "Unknown server error");
     return NextResponse.json({ error: "Registration could not be completed. Please try again." }, { status: 503 });
   }
 }
