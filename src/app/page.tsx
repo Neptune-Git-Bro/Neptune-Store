@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ProductExplorer } from "@/components/product-explorer";
 import { CartLink } from "@/components/cart-link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getProductsFromDatabase } from "@/lib/product-records";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,7 @@ export default async function HomePage() {
           <a href="/sell">Sell on Neptune Store</a>
         </nav>
         <div className="header-actions">
+          <ThemeToggle />
           <CartLink />
           <a className="sign-in" href="/account/sign-in">Sign in</a>
           <a className="header-cta" href="/account/register">Get started</a>
