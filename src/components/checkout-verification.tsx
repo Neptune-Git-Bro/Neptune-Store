@@ -8,13 +8,13 @@ type Result={success?:boolean;paid?:boolean;orderNumber?:string;error?:string};
 
 export function CheckoutVerification({reference}:{reference:string}) {
   const [result,setResult]=useState<Result|null>(null);
-  const [loading,setLoading]=useState(true);
-  const [error,setError]=useState("");
+  const [loading,setLoading]=useState(Boolean(reference));
+  const [error,setError]=useState(reference ? "" : "The payment reference is missing.");
   const {clearCart}=useCart();
 
   useEffect(()=>{
     let active=true;
-    if(!reference){setError("The payment reference is missing.");setLoading(false);return;}
+    if(!reference)return;
     void fetch("/api/checkout/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reference})})
       .then(async response=>{
         const data=await response.json() as Result;
