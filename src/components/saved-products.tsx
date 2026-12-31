@@ -20,6 +20,7 @@ export function SaveProductButton({ productId }: { productId: number }) {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSaved(readSavedIds().includes(productId));
   }, [productId]);
 
