@@ -1,4 +1,6 @@
+import type { Product } from "@/types/product";
+
 export type CartItem = {
-  productId: number;
+  product: Product;
   quantity: number;
 };
