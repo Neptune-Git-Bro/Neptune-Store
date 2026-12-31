@@ -667,3 +667,77 @@ html[data-theme="dark"] .admin-order-fulfillment{background:#202820}
  .cart-count{top:0;right:-2px}
  .mobile-menu-trigger{width:36px;height:36px;border-radius:7px}
 }
+
+
+/* Catalogue search, filters and product card refinements */
+.catalogue-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 13px}
+.catalogue-search{display:flex;align-items:center;gap:10px;flex:1;max-width:560px;min-height:46px;padding:0 14px;border:1px solid var(--line);background:var(--paper)}
+.catalogue-search svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:1.7;stroke-linecap:round}
+.catalogue-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:12px}
+.catalogue-search input::placeholder{color:var(--muted)}
+.catalogue-sort{display:flex;align-items:center;gap:9px;font-size:10px;color:var(--muted);white-space:nowrap}
+.catalogue-sort select{min-height:42px;border:1px solid var(--line);padding:0 12px;background:var(--paper);color:var(--ink);font:inherit;font-size:10px}
+.catalogue-filter-row{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.catalogue-filter-row .category-list{flex:1;min-width:0;margin:14px 0 18px}
+.price-filter{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:9px;color:var(--muted)}
+.price-filter input{width:76px;min-height:35px;border:1px solid var(--line);padding:0 8px;background:var(--paper);color:var(--ink);font:inherit;font-size:10px}
+.catalogue-results-line{display:flex;align-items:center;justify-content:space-between;margin:0 0 15px;font-size:10px;color:var(--muted)}
+.catalogue-results-line button{border:0;background:none;color:var(--green);font:inherit;font-weight:700;cursor:pointer}
+.product-card-visual{position:relative}
+.product-card-visual .product-art{display:grid}
+.save-product-button{width:37px;height:37px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer;transition:transform .18s ease,color .18s ease,border-color .18s ease}
+.save-product-button:hover{transform:translateY(-2px);border-color:var(--green)}
+.save-product-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.save-product-button.is-saved{color:#a64d4d;border-color:#d9b6b1}
+.save-product-button.is-saved svg{fill:#a64d4d;stroke:#a64d4d}
+.product-card-visual>.save-product-button{position:absolute;right:12px;top:12px;z-index:2}
+.catalogue-seller,.saved-product-seller{font-size:9px;color:var(--muted);margin-top:4px}
+.catalogue-stock{font-size:9px;color:var(--green);margin-top:9px;font-weight:700}
+.catalogue-stock.out{color:#a64d4d}
+.catalogue-empty,.saved-products-empty{padding:38px 20px;border:1px solid var(--line);background:var(--paper);text-align:center}
+.catalogue-empty h3,.saved-products-empty h3{font-size:16px;margin:0 0 7px}
+.catalogue-empty p,.saved-products-empty p{font-size:11px;color:var(--muted);margin:0 0 17px}
+.catalogue-empty .primary-button,.saved-products-empty .primary-button{border:0}
+.product-detail-actions{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.product-detail-actions .add-to-cart-button{flex:1;margin:0}
+.product-detail-actions .save-product-button{width:46px;height:46px;flex:none}
+.saved-products-panel{max-width:1120px;margin:0 auto;padding:0 7% 75px}
+.saved-products-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}
+.saved-products-heading h2{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:9px 0 5px}
+.saved-products-heading p{font-size:10px;color:var(--muted);margin:0}
+.saved-products-heading>.text-link{font-size:10px;white-space:nowrap}
+.saved-products-grid .product-info{position:relative}
+.saved-products-grid .product-info>.save-product-button{position:absolute;right:2px;top:8px;width:31px;height:31px}
+.saved-products-grid .price-row{padding-right:38px}
+.account-overview-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:30px 0 24px}
+.account-overview-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:19px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:var(--ink);transition:border-color .18s ease,transform .18s ease}
+.account-overview-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.account-overview-icon{font-size:9px;letter-spacing:.12em;color:var(--green);font-weight:800}
+.account-overview-card strong{font-size:13px}
+.account-overview-card>span:not(.account-overview-icon){font-size:10px;line-height:1.65;color:var(--muted)}
+.account-overview-card b{margin-top:5px;font-size:10px;color:var(--green)}
+html[data-theme="dark"] .catalogue-search,html[data-theme="dark"] .catalogue-sort select,html[data-theme="dark"] .price-filter input,html[data-theme="dark"] .catalogue-empty,html[data-theme="dark"] .saved-products-empty,html[data-theme="dark"] .account-overview-card{background:#1b221c;border-color:var(--line);color:var(--ink)}
+html[data-theme="dark"] .save-product-button{background:#202820;color:var(--ink)}
+@media(max-width:760px){
+ .catalogue-filter-row{align-items:flex-start;flex-direction:column;gap:0}
+ .catalogue-filter-row .category-list{width:100%;margin:12px 0}
+ .price-filter{margin:0 0 15px}
+ .saved-products-panel{padding-left:5%;padding-right:5%}
+ .account-overview-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .catalogue-toolbar{align-items:stretch;flex-direction:column;gap:9px;margin-top:20px}
+ .catalogue-search{max-width:none;min-height:44px}
+ .catalogue-sort{justify-content:space-between}
+ .catalogue-sort select{flex:1}
+ .price-filter{width:100%;flex-wrap:wrap}
+ .price-filter input{flex:1;width:60px}
+ .catalogue-results-line{margin-bottom:12px}
+ .product-card-visual .product-art{height:165px}
+ .product-card-visual>.save-product-button{width:32px;height:32px;right:8px;top:8px}
+ .product-card-visual>.save-product-button svg{width:16px;height:16px}
+ .saved-products-heading{align-items:flex-start;flex-direction:column}
+ .saved-products-heading h2{font-size:25px}
+ .saved-products-panel{padding-bottom:55px}
+ .product-detail-actions{gap:9px}
+}
