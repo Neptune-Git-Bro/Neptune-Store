@@ -1,5 +1,4 @@
-import { categories, products } from "@/lib/products";
-import { formatPrice } from "@/lib/format-price";
+import { ProductExplorer } from "@/components/product-explorer";
 
 export default function HomePage() {
   return (
@@ -53,26 +52,7 @@ export default function HomePage() {
           <div><div className="eyebrow">A FEW GOOD THINGS</div><h2>Worth a closer look.</h2><p>Handpicked finds from sellers you'll love.</p></div>
           <a className="view-all" href="#categories">View all products <span>→</span></a>
         </div>
-        <div className="category-list" id="categories">
-          {categories.map((category, index) => <button className={index === 0 ? "category-chip selected" : "category-chip"} key={category}>{category}</button>)}
-        </div>
-        <div className="product-grid">
-          {products.map((product) => (
-            <article className="product-card" key={product.id}>
-              <div className={`product-art ${product.tone}`}>
-                {product.badge && <span className="product-badge">{product.badge}</span>}
-                <button className="favourite" aria-label={`Save ${product.name}`}>♡</button>
-                <span className="product-emoji">{product.icon}</span>
-              </div>
-              <div className="product-info">
-                <div className="product-category">{product.category}</div>
-                <h3>{product.name}</h3>
-                <div className="rating"><span>★</span> {product.rating} <small>({product.reviews} reviews)</small></div>
-                <div className="price-row"><strong>{formatPrice(product.priceKobo)}</strong>{product.oldPrice && <del>{formatPrice(product.oldPriceKobo!)}</del>}</div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProductExplorer />
       </section>
 
       <section className="seller-banner" id="sell">
