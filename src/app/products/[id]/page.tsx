@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AddToCartButton } from "@/components/add-to-cart-button";
+import { CartLink } from "@/components/cart-link";
 import { formatPrice } from "@/lib/format-price";
 import { products } from "@/lib/products";
 
@@ -23,22 +25,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
 
   return (
     <main>
-      <div className="announcement">
-        Discover independent sellers on MarketHub.
-      </div>
+      <div className="announcement">Discover independent sellers on MarketHub.</div>
       <header className="site-header">
         <Link className="brand" href="/" aria-label="MarketHub home">
           <span className="brand-mark">M</span>
           <span>market<span className="brand-light">hub</span></span>
         </Link>
-        <Link className="sign-in" href="/#shop">← Back to marketplace</Link>
+        <div className="header-actions">
+          <CartLink />
+          <Link className="sign-in" href="/#shop">← Back to marketplace</Link>
+        </div>
       </header>
 
       <section className="product-detail">
         <div className={`product-detail-art ${product.tone}`}>
-          {product.badge && (
-            <span className="product-badge">{product.badge}</span>
-          )}
+          {product.badge && <span className="product-badge">{product.badge}</span>}
           <span aria-hidden="true">{product.icon}</span>
         </div>
 
@@ -50,9 +51,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
           </div>
           <div className="detail-price">
             <strong>{formatPrice(product.priceKobo)}</strong>
-            {product.oldPriceKobo !== undefined && (
-              <del>{formatPrice(product.oldPriceKobo)}</del>
-            )}
+            {product.oldPriceKobo !== undefined && <del>{formatPrice(product.oldPriceKobo)}</del>}
           </div>
           <p className="detail-description">{product.description}</p>
           <div className="seller-panel">
@@ -64,13 +63,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
                 : "Currently out of stock"}
             </span>
           </div>
+          <AddToCartButton productId={product.id} disabled={product.stockQuantity < 1} />
           <p className="demo-notice">
-            This is a sample product page. Cart, checkout and real stock
-            management will be connected when we build the backend.
+            Cart items are currently saved on this device. Checkout and live stock validation will be connected to the server database next.
           </p>
-          <Link className="primary-button detail-back-button" href="/#shop">
-            Continue shopping <span>→</span>
-          </Link>
+          <Link className="text-link detail-continue-link" href="/#shop">Continue shopping →</Link>
         </div>
       </section>
     </main>
