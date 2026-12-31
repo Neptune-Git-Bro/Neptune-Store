@@ -1,22 +1,29 @@
 # MarketHub
 
-A multi-vendor ecommerce marketplace built with TypeScript, Next.js App Router, Tailwind CSS, Prisma, and PostgreSQL.
+MarketHub is a multi-vendor ecommerce marketplace built with TypeScript, Next.js App Router, React and Cloudflare D1.
 
-## Current status
+## Current implementation
 
-The initial storefront and application scaffold are in place. Authentication, database integration, vendor workflows, checkout, and administration are planned next.
+- Responsive marketplace storefront and product detail pages.
+- Product catalogue and seller information read from Cloudflare D1.
+- Guest cart stored in D1, associated with a random, HTTP-only browser cookie.
+- Server-side quantity and stock checks when adding or changing cart items.
+- NGN prices stored as integer kobo.
+- Daily D1 snapshots sent to a private backup schema in the Neptune Reads Supabase project.
 
-## Tech stack
+Authentication, seller onboarding, checkout, delivery calculations, payment verification, order management and administration are still being built. Checkout is intentionally disabled until those server-side workflows are ready.
 
-- **Language:** TypeScript (strict mode)
-- **Framework:** Next.js App Router
-- **UI:** React and Tailwind CSS
-- **Database:** PostgreSQL
-- **ORM:** Prisma (planned)
-- **Validation:** Zod (planned)
-- **Testing:** Vitest and Playwright (planned)
+## Technology
 
-## Run locally or in GitHub Codespaces
+- TypeScript with strict mode
+- Next.js App Router and React
+- Tailwind CSS
+- Cloudflare Workers and D1 as the application runtime and primary database
+- Supabase Postgres as a separate backup destination only
+
+There is no Supabase client dependency in the storefront. Supabase is not used for live product or cart requests.
+
+## Run locally
 
 Requirements: Node.js 20.9 or newer.
 
@@ -25,7 +32,13 @@ npm install
 npm run dev
 ```
 
-Open the forwarded port 3000 preview. For checks:
+The local development server uses local Wrangler bindings. To test against the Cloudflare Worker runtime, use:
+
+```bash
+npm run preview
+```
+
+Checks:
 
 ```bash
 npm run typecheck
@@ -33,24 +46,45 @@ npm run lint
 npm run build
 ```
 
-## Environment variables
+## Cloudflare deployment
 
-Copy `.env.example` to `.env` when configuring services. Never commit real credentials or API keys.
+The repository includes `wrangler.jsonc` and the OpenNext adapter configuration.
 
-## Planned modules
+```bash
+npm run cf-typegen
+npm run deploy
+```
 
-1. Customer storefront, search, categories, and product details
-2. Authentication and role-based access (customer, vendor, admin)
-3. Vendor onboarding, product catalogue, inventory, and order management
-4. Cart, checkout, payments, refunds, and order tracking
-5. Admin operations, moderation, and marketplace analytics
-6. Security hardening, automated tests, and deployment
+The Cloudflare account must be authenticated with Wrangler before deployment. Never commit API tokens or secrets.
 
-## Architecture principles
+## Database migrations
 
-- Keep TypeScript strict; do not introduce JavaScript application files.
+D1 schema and demo catalogue SQL live in `migrations/`. The primary database is `markethub-db`, bound to the application as `DB`.
+
+Apply future migrations with Wrangler after reviewing them:
+
+```bash
+npx wrangler d1 migrations apply markethub-db --remote
+```
+
+The current live D1 database was provisioned and initialized directly through the Cloudflare API. Keep migration files aligned with any future schema changes.
+
+## Supabase backup
+
+- Private schema: `markethub_backup` in the Neptune Reads Supabase project.
+- Edge Function: `markethub-d1-backup`.
+- Backup Worker source: `workers/markethub-backup/index.ts`.
+- Backup schedule: daily at 02:00 UTC.
+- Backup SQL function: `public.markethub_write_backup`.
+- Shared authentication token is stored in Cloudflare Worker Secrets and Supabase Vault. It is not stored in this repository.
+
+Cloudflare D1 remains the source of truth. Supabase stores snapshots for recovery and does not serve the application.
+
+## Security principles
+
 - Validate all untrusted input on the server.
-- Enforce authorization on the server, never only in the UI.
-- Store money as integer minor units (kobo) in the database.
-- Keep secrets in environment variables; never expose them to client components.
-- Use database transactions for checkout and inventory changes.
+- Enforce ownership and permissions on the server, not only in the UI.
+- Never trust prices or stock quantities sent by the browser.
+- Keep payment verification and inventory changes on the server.
+- Store money as integer kobo.
+- Never expose service role keys, payment secrets or backup tokens to client code.
