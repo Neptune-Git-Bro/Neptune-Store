@@ -29,7 +29,7 @@ export default function HomePage() {
           <p>Discover thoughtful products from independent sellers. Find your next favourite thing, all in one place.</p>
           <div className="hero-actions">
             <a className="primary-button" href="#shop">Explore the marketplace <span>↗</span></a>
-            <a className="text-link" href="#sell">I'm a seller <span>→</span></a>
+            <a className="text-link" href="#sell">I&apos;m a seller <span>→</span></a>
           </div>
           <div className="hero-proof"><div className="avatar-stack"><i>J</i><i>A</i><i>K</i><i>+</i></div><span><strong>Local sellers,</strong> one happy marketplace.</span></div>
         </div>
@@ -49,7 +49,7 @@ export default function HomePage() {
 
       <section className="shop-section" id="shop">
         <div className="section-heading">
-          <div><div className="eyebrow">A FEW GOOD THINGS</div><h2>Worth a closer look.</h2><p>Handpicked finds from sellers you'll love.</p></div>
+          <div><div className="eyebrow">A FEW GOOD THINGS</div><h2>Worth a closer look.</h2><p>Handpicked finds from sellers you&apos;ll love.</p></div>
           <a className="view-all" href="#categories">View all products <span>→</span></a>
         </div>
         <ProductExplorer />
