@@ -21,4 +21,5 @@ export type Product = {
   description: string;
   sellerName: string;
   stockQuantity: number;
+  imageUrl?: string;
 };
