@@ -26,6 +26,7 @@ export function AdminOverview() {
       setError(err instanceof Error ? err.message : "Could not load dashboard.");
     } finally { setLoading(false); }
   },[]);
+  // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => { void load(); },[load]);
 
   const stats = data?.stats;
