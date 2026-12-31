@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { randomUUID } from "node:crypto";
 import { getCurrentAccount } from "@/lib/auth";
 import { getDatabase } from "@/lib/d1";
 
