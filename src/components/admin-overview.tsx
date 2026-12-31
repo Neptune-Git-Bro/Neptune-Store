@@ -50,11 +50,11 @@ export function AdminOverview() {
       </article>)}
     </section>
     <section className="admin-management-links">
-      <Link href="/admin/sellers/review"><strong>Seller applications</strong><span>Review and approve seller accounts</span></Link>
-      <Link href="/admin/customers"><strong>Customer management</strong><span>View registered customer accounts</span></Link>
-      <Link href="/admin/products"><strong>Product oversight</strong><span>Review listings and stock levels</span></Link>
-      <Link href="/admin/orders"><strong>Order monitoring</strong><span>Track order status and value</span></Link>
-      <Link href="/admin/settings"><strong>Platform settings</strong><span>View administrator and store configuration</span></Link>
+      <Link href="/admin/sellers"><strong>Seller applications</strong><span>Review and approve seller accounts</span></Link>
+      <div><strong>Customer management</strong><span>Customer totals are live above. Detailed account tools are next.</span></div>
+      <div><strong>Product oversight</strong><span>Recent listings and stock levels are shown below.</span></div>
+      <div><strong>Order monitoring</strong><span>Recent orders and order value are shown below.</span></div>
+      <div><strong>Platform settings</strong><span>Administrator and store configuration tools are planned next.</span></div>
     </section>
     <div className="admin-data-columns">
       <section className="admin-data-panel">
