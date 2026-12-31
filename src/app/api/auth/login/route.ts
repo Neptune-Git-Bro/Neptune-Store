@@ -42,7 +42,8 @@ export async function POST(request: Request) {
     if (account.status === "suspended") return NextResponse.json({ error: "This account is currently suspended. Contact support." }, { status: 403 });
     await createSession(account.id);
     return NextResponse.json({ account: publicAccount(account) });
-  } catch {
+  } catch (error) {
+    console.error("Neptune Store login failed:", error instanceof Error ? error.message : "Unknown server error");
     return NextResponse.json({ error: "Sign in is temporarily unavailable. Please try again." }, { status: 503 });
   }
 }
